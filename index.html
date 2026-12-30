@@ -34,13 +34,18 @@
       <canvas id="network" role="img" aria-label="Réseau des dossiers et organisations. Les fiches sont également accessibles via l'index."></canvas>
       <div class="plot-top">
         <div><div class="live"><span class="live-dot" id="live-dot"></span><span id="motion-status">Simulation active</span></div><div class="view-title" id="view-title">Vue nationale</div><div class="view-meta" id="visible-count"></div></div>
-        <div class="map-actions"><button id="toggle-filters" class="control mobile-filter" title="Afficher les filtres">Filtres</button><button id="clear-focus" class="control" hidden>Quitter le focus ×</button><button id="label-mode" class="control" title="Choisir le niveau d'étiquettes">Noms : repères</button></div>
+        <div class="map-actions"><button id="toggle-filters" class="control mobile-filter" title="Afficher les filtres">Filtres</button><button id="clear-focus" class="control" hidden>Quitter le focus ×</button><button id="timeline-toggle" class="control timeline-toggle" aria-expanded="false" aria-controls="timeline-panel" title="Afficher la chronologie documentée">◷ Chronologie</button><button id="label-mode" class="control" title="Choisir le niveau d'étiquettes">Noms : repères</button></div>
       </div>
       <div id="tooltip" class="tooltip" hidden></div>
       <div class="zoom-controls" role="group" aria-label="Navigation dans le graphe">
         <button id="zoom-in" title="Zoom avant" aria-label="Zoom avant">+</button><button id="zoom-out" title="Zoom arrière" aria-label="Zoom arrière">−</button><button id="fit" title="Recentrer" aria-label="Recentrer">⌖</button><button id="fullscreen" title="Plein écran" aria-label="Plein écran">⛶</button>
       </div>
       <div class="plot-bottom">
+        <section id="timeline-panel" class="timeline-panel" aria-label="Chronologie des apparitions documentées" hidden>
+          <div class="timeline-heading"><div><div class="timeline-kicker">Premières apparitions documentées</div><div id="timeline-date" class="timeline-date" aria-live="polite"></div></div><div class="timeline-actions"><button id="timeline-full" class="control" title="Afficher le corpus complet, y compris les éléments non datés">Corpus complet</button><button id="timeline-close" class="control" aria-label="Fermer la chronologie">×</button></div></div>
+          <div class="timeline-track"><button id="timeline-prev" aria-label="Repère précédent" title="Repère précédent">‹</button><button id="timeline-play" class="timeline-play" aria-label="Lire la chronologie" title="Lecture / pause">▶</button><button id="timeline-next" aria-label="Repère suivant" title="Repère suivant">›</button><input id="timeline-range" type="range" min="0" max="1" value="0" aria-label="Date du corpus"><label class="timeline-speed" title="Vitesse de lecture"><select id="timeline-speed" aria-label="Vitesse de lecture"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+          <div class="timeline-foot"><span id="timeline-min"></span><span id="timeline-event"></span><span id="timeline-max"></span></div>
+        </section>
         <div class="view-controls" role="group" aria-label="Disposition">
           <button data-layout="network" class="selected"><span>◉</span> Réseau</button><button data-layout="orbit"><span>◎</span> Orbites</button><button data-layout="clusters"><span>◌</span> Dossiers</button>
           <button id="motion" class="motion-button" aria-pressed="true" title="Suspendre ou reprendre la simulation">Ⅱ</button>
@@ -53,7 +58,9 @@
   </main>
   <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" class="control" aria-label="Fermer">×</button></div><div id="modal-content"></div></dialog>
   <script src="data/meta.js"></script>
+  <script src="data/timeline.js"></script>
   <script src="assets/js/physics.js"></script>
+  <script src="assets/js/chronology.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

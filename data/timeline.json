@@ -1,0 +1,2104 @@
+{
+  "version": "2026-12-30",
+  "projects": {
+    "cartographies_chateauroux": {
+      "date": "2026-05-30",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "À Châteauroux, la contestation contre le projet de data center de Google s’organise",
+      "url": "https://www.lemonde.fr/economie/article/2026/05/30/a-chateauroux-la-contestation-contre-le-projet-de-data-center-de-google-s-organise_6695249_3234.html",
+      "publisher": "Le Monde"
+    },
+    "cartographies_montereau": {
+      "date": "2025-03-05",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Un projet de centre de données sur le territoire de Montereau-Fault-Yonne",
+      "url": "https://www.evasionfm.com/un-projet-de-centre-de-donnees-sur-le-territoire-de-montereau-fault-yonne",
+      "publisher": "Évasion FM"
+    },
+    "cartographies_B-thune": {
+      "date": "2025-09-12",
+      "basis": "date renseignée dans la cartographie",
+      "title": "L’IA débarque dans les Hauts-de-France : un data center opérationnel à Béthune en 2026",
+      "url": "https://www.lavoixdunord.fr/1623880/article/2025-09-12/l-ia-debarque-dans-les-hauts-de-france-un-data-center-operationnel-bethune-en",
+      "publisher": "La Voix du Nord"
+    },
+    "cartographies_bosquel": {
+      "date": "2025-12-09",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Bosquel.xlsx, ressource 53 — Courrier picard",
+      "url": "https://www.courrier-picard.fr/id681083/article/2025-12-09/un-pas-de-plus-vers-un-projet-autour-de-lintelligence-artificielle-au-sud",
+      "publisher": "Courrier picard"
+    },
+    "cartographies_bouc_bel_air": {
+      "date": "2025-02-17",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Du nouveau pour le Data Center",
+      "url": "https://www.boucbelair.fr/actualites/du-nouveau-pour-le-data-center/",
+      "publisher": "Ville de Bouc-Bel-Air"
+    },
+    "cartographies_Fos": {
+      "date": "2024-05-07",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Question écrite n°17581 sur les alternatives à la THT",
+      "url": "https://questions.assemblee-nationale.fr/q16/16-17581QE.htm",
+      "publisher": "Assemblée nationale"
+    },
+    "cartographies_Gascogne": {
+      "date": "2022-08-22",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Avis du CNPN du 22 août 2022",
+      "url": "https://www.avis-biodiversite.developpement-durable.gouv.fr/IMG/pdf/2022-06-13f-00724_interco_elect_fr_espagne_golfe_de_gascogne_33_avis_du_08_22.pdf",
+      "publisher": "Conseil national de la protection de la nature"
+    },
+    "cartographies_chaingy": {
+      "date": "2024-02-07",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Décision CNDP n° 2024/18/THT Chaingy-Dambron/1 du 7 février 2024",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049131041",
+      "publisher": "Légifrance / Journal officiel"
+    },
+    "cartographies_les_pennes_mirabeau": {
+      "date": "2025-12-15",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Pennes-Mirabeau : l’ex-dircab du maire pantoufle chez le porteur de projet du data center",
+      "url": "https://marsactu.fr/pennes-mirabeau-lex-dircab-du-maire-pantoufle-chez-le-porteur-de-projet-du-data-center/",
+      "publisher": "Marsactu"
+    },
+    "cartographies_petit-landau": {
+      "date": "2025-07-05",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Réunion de 2025 : Talleux et Engasser",
+      "url": "https://www.dna.fr/economie/2025/07/05/microsoft-un-gros-bebe-pour-petit-landau",
+      "publisher": "DNA"
+    },
+    "cartographies_poulainville": {
+      "date": "2026-01-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "La piste d’un data center étudiée pour la reconversion d’Ynsect",
+      "url": "https://www.courrier-picard.fr/id693061/article/2026-01-29/la-piste-dun-data-center-etudiee-pour-la-reconversion-dynsect-poulainville",
+      "publisher": "Courrier Picard"
+    },
+    "cartographies_besse": {
+      "date": "2025-02-07",
+      "basis": "date renseignée dans la cartographie",
+      "title": "La société Eclairion va investir 600 millions d'euros à Bessé-sur-Braye, 80 emplois prévus sur l'ancien site Arjowiggins",
+      "url": "https://www.ici.fr/infos/economie-social/la-societe-eclairion-va-investir-600-millions-d-euros-a-besse-sur-braye-80-emplois-prevus-sur-l-ancien-site-arjowiggins-2517203",
+      "publisher": "ici Sarthe"
+    },
+    "cartographies_celtic": {
+      "date": "2022-11-10",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Décision de poursuite du projet d'interconnexion France–Irlande",
+      "url": "https://www.cre.fr/actualites/toute-lactualite/decision-de-poursuite-du-projet-d-interconnexion-entre-la-france-et-l-irlande.html",
+      "publisher": "Commission de régulation de l’énergie (CRE)"
+    },
+    "cartographies_Escaudain": {
+      "date": "2025-12-09",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Un projet majeur d’implantation d’un campus de data centers",
+      "url": "https://www.agglo-porteduhainaut.fr/campus-data-centers/",
+      "publisher": "La Porte du Hainaut"
+    },
+    "cartographies_eguzon": {
+      "date": "2026-07-22",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Décision n° 2026/72/LIGNE THT EGUZON - MARMAGNE/2 du 22 juillet 2026 d'engager la concertation préalable relative au projet de création d'une ligne aérienne de transport d'électricité à 400 000 volts entre les postes électriques d'Eguzon (36) et de Marmag",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054500084",
+      "publisher": "Légifrance / Journal officiel"
+    },
+    "cartographies_Fouju": {
+      "date": "2025-11-18",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Tribune sur l'emplacement et le gigantisme du campus",
+      "url": "https://www.nouvelobs.com/opinions/20251118.OBS109886/en-seine-et-marne-le-projet-de-campus-ia-doit-sortir-des-champs-on-impose-et-copie-le-gigantisme-etats-unien.html",
+      "publisher": "Le Nouvel Obs"
+    },
+    "cartographies_Bordeaux": null,
+    "Cartographies_Amiens": {
+      "date": "2024-01-25",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Présentation de la réunion publique de Belloy-sur-Somme, 25 janvier 2024",
+      "url": "https://assets.rte-france.com/prod/public/2024-01/2024-01-25-presentation-reunion-belloy-sur-somme.pdf",
+      "publisher": "RTE"
+    },
+    "cartographies_dunkerque_loon_plage": {
+      "date": "2026-06-01",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Choose France : le Japonais SoftBank investit 30 à 35 milliards d’euros à Dunkerque",
+      "url": "https://www.lagazettefrance.fr/article/choose-france-le-japonais-softbank-investit-30-a-35-milliards-d-euros-a-dunkerque",
+      "publisher": "La Gazette France"
+    }
+  },
+  "edges": {
+    "[\"RTE\",\"cartographies_chateauroux\",\"rte\",\"cartographies_chateauroux\",\"Rôle réseau documenté\"]": {
+      "date": "2026-10-12",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Concertation préalable, phases et emplois annoncés",
+      "url": "https://www.rte-france.com/actualites/2026-10-12-lancement-concertation-google-ozans",
+      "publisher": "RTE"
+    },
+    "[\"RTE\",\"cartographies_montereau\",\"rte\",\"cartographies_montereau\",\"Rôle réseau documenté\"]": null,
+    "[\"RTE\",\"cartographies_B-thune\",\"rte\",\"cartographies_B-thune\",\"Périmètre analytique\"]": null,
+    "[\"RTE\",\"cartographies_bosquel\",\"rte\",\"cartographies_bosquel\",\"Rôle réseau documenté\"]": {
+      "date": "2026-11-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "L’Acte II de la concertation sur le data center du Bosquel s’est déroulé à Flers-sur-Noye",
+      "url": "https://www.courrier-picard.fr/id760662/article/2026-11-19/lacte-ii-de-la-concertation-sur-le-data-center-du-bosquel-sest-deroule-flers-sur",
+      "publisher": "Courrier picard"
+    },
+    "[\"RTE\",\"cartographies_bouc_bel_air\",\"rte\",\"cartographies_bouc_bel_air\",\"Rôle réseau documenté\"]": {
+      "date": "2026-08-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Raccordement MRS6 : participation du 16 septembre au 20 octobre",
+      "url": "https://www.boucbelair.fr/actualites/raccordement-du-datacenter-mrs6-une-participation-du-public-du-16-septembre-au-20-octobre/",
+      "publisher": "Ville de Bouc-Bel-Air"
+    },
+    "[\"RTE\",\"cartographies_Fos\",\"rte\",\"cartographies_Fos\",\"Maîtrise d’ouvrage / coportage\"]": {
+      "date": "2026-09-06",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Midi Libre : RTE défend le projet aérien",
+      "url": "https://www.midilibre.fr/2026/09/06/indispensable-moindre-impact-compensations-rte-defend-son-projet-de-ligne-a-tres-haute-tension-a-travers-la-camargue-13535689.php",
+      "publisher": "midilibre.fr"
+    },
+    "[\"RTE\",\"cartographies_Gascogne\",\"rte\",\"cartographies_Gascogne\",\"Maîtrise d’ouvrage / coportage\"]": {
+      "date": "2026-11-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Lettre aux riverains – nouvelles livraisons de transformateurs",
+      "url": "https://assets.rte-france.com/prod/public/2026-11/2026-11-19-info-travau-transport-2.pdf",
+      "publisher": "RTE"
+    },
+    "[\"RTE\",\"cartographies_chaingy\",\"rte\",\"cartographies_chaingy\",\"Maîtrise d’ouvrage / coportage\"]": {
+      "date": "2026-11-25",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Arrêté du 20 novembre 2026 portant DUP de la ligne électrique aérienne 400 kV Chaingy–Dambron et mise en compatibilité du PLUi Cœur de Beauce",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055137331",
+      "publisher": "Légifrance / Journal officiel"
+    },
+    "[\"RTE\",\"cartographies_les_pennes_mirabeau\",\"rte\",\"cartographies_les_pennes_mirabeau\",\"Rôle réseau documenté\"]": {
+      "date": "2026-07-15",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Arrêté préfectoral 2026-08 du 15 juillet : accès aux propriétés pour études de raccordement RTE-Telehouse",
+      "url": "https://politique.pappers.fr/commune/document/7bb9436be808c101faf6fba238c440fe",
+      "publisher": "Préfecture des Bouches-du-Rhône / Recueil des actes administratifs"
+    },
+    "[\"RTE\",\"cartographies_petit-landau\",\"rte\",\"cartographies_petit-landau\",\"Rôle réseau documenté\"]": null,
+    "[\"RTE\",\"cartographies_poulainville\",\"rte\",\"cartographies_poulainville\",\"Rôle réseau documenté\"]": {
+      "date": "2026-07-31",
+      "basis": "date renseignée dans la cartographie",
+      "title": "RTE — Validation de la procédure fast-track à Poulainville",
+      "url": "https://services-rte.org/fr/actualites/validation-par-l-Etat-d-un-nouveau-site-fast-track-a-Poulainville.html",
+      "publisher": "RTE"
+    },
+    "[\"RTE\",\"cartographies_besse\",\"rte\",\"cartographies_besse\",\"Rôle réseau documenté\"]": {
+      "date": "2025-02-13",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Eclairion va investir 600 millions d'euros en Sarthe pour implanter un centre de calcul à haute densité",
+      "url": "https://www.lejournaldesentreprises.com/article/eclairion-va-investir-600-millions-deuros-en-sarthe-pour-implanter-un-centre-de-calcul-haute-densite-2113448",
+      "publisher": "Le Journal des Entreprises"
+    },
+    "[\"RTE\",\"cartographies_celtic\",\"rte\",\"cartographies_celtic\",\"Maîtrise d’ouvrage / coportage\"]": {
+      "date": "2021-09-23",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Électricité : le tracé du Celtic Interconnector revu et corrigé",
+      "url": "https://www.letelegramme.fr/finistere/la-martyre/electricite-le-trace-du-celtic-interconnector-revu-et-corrige-23-09-2021-12832603.php",
+      "publisher": "letelegramme.fr"
+    },
+    "[\"RTE\",\"cartographies_Escaudain\",\"rte\",\"cartographies_Escaudain\",\"Rôle réseau documenté\"]": {
+      "date": "2026-06-12",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Data4 confirme son plus grand projet de campus de datacenters (communiqué)",
+      "url": "https://www.data4group.com/wp-content/uploads/2026/06/CP_Data4_Annonce_Campus_Escaudain_VF.pdf",
+      "publisher": "Data4"
+    },
+    "[\"RTE\",\"cartographies_eguzon\",\"rte\",\"cartographies_eguzon\",\"Maîtrise d’ouvrage / coportage\"]": {
+      "date": "2026-07-22",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Compte rendu de la séance plénière CNDP du 22 juillet 2026 : concertation Éguzon–Marmagne",
+      "url": "https://www.debatpublic.fr/sites/default/files/2026-09/CR%20s%C3%A9ance%20pl%C3%A9ni%C3%A8re%2022%20juillet%202026.pdf",
+      "publisher": "Commission nationale du débat public"
+    },
+    "[\"RTE\",\"cartographies_Fouju\",\"rte\",\"cartographies_Fouju\",\"Rôle réseau documenté\"]": null,
+    "[\"RTE\",\"cartographies_Bordeaux\",\"rte\",\"cartographies_Bordeaux\",\"Périmètre analytique\"]": null,
+    "[\"RTE\",\"Cartographies_Amiens\",\"rte\",\"Cartographies_Amiens\",\"Maîtrise d’ouvrage / coportage\"]": {
+      "date": "2025-10-30",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Conclusions et avis sur la liaison THT Argœuves – Petit-Caux, 30 octobre 2025",
+      "url": "https://www.somme.gouv.fr/contenu/telechargement/53930/355321/file/2_E25000049_80%20%20Conclusions%20et%20avis%20CE%20Ligne%20THT%20Argoeuves%20Petit-Caux.pdf",
+      "publisher": "Commission d'enquête / Préfecture de la Somme"
+    },
+    "[\"RTE\",\"cartographies_dunkerque_loon_plage\",\"rte\",\"cartographies_dunkerque_loon_plage\",\"Rôle réseau documenté\"]": {
+      "date": "2026-10-15",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Décision CNDP n°2026/84 du 7 octobre 2026, concertation SoftBank RTE GPMD Loon-Plage",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054984352",
+      "publisher": "Journal officiel / CNDP"
+    },
+    "[\"cartographies_chateauroux\",\"o_ozans_dire_non\",\"opposition\",\"cartographies_chateauroux\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-11-20",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "En France, les data centers ont la folie des grandeurs",
+      "url": "https://www.leparisien.fr/societe/lia-generative-change-la-donne-en-france-les-data-centers-ont-la-folie-des-grandeurs-20-11-2026-73VDQDCWPBEVVA2CWNWSLRFPVI.php",
+      "publisher": "Le Parisien"
+    },
+    "[\"cartographies_chateauroux\",\"o_pcf_de_l_indre\",\"opposition\",\"cartographies_chateauroux\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_chateauroux\",\"o_les_ecologistes_indre\",\"opposition\",\"cartographies_chateauroux\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-05-30",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "À Châteauroux, la contestation contre le projet de data center de Google s’organise",
+      "url": "https://www.lemonde.fr/economie/article/2026/05/30/a-chateauroux-la-contestation-contre-le-projet-de-data-center-de-google-s-organise_6695249_3234.html",
+      "publisher": "Le Monde"
+    },
+    "[\"cartographies_chateauroux\",\"o_confederation_paysanne_indre\",\"opposition\",\"cartographies_chateauroux\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_chateauroux\",\"o_indre_nature_fne_locale\",\"reserve\",\"cartographies_chateauroux\",\"Critique, réserve ou avis défavorable\"]": null,
+    "[\"cartographies_chateauroux\",\"o_chateauroux_humaniste_ecologique_et_sociale\",\"reserve\",\"cartographies_chateauroux\",\"Critique, réserve ou avis défavorable\"]": {
+      "date": "2026-06-30",
+      "basis": "date explicite citée dans le titre",
+      "title": "Vote et désaccords au conseil communautaire du 30 juin 2026",
+      "url": "https://www.lanouvellerepublique.fr/chateauroux/on-ne-peut-pas-passer-a-cote-de-ca-le-debat-sur-le-futur-data-center-google-divise-au-conseil-communautaire-de-chateauroux-1782919294",
+      "publisher": "La Nouvelle République"
+    },
+    "[\"cartographies_chateauroux\",\"o_la_france_insoumise_indre\",\"opposition\",\"cartographies_chateauroux\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_chateauroux\",\"o_parti_socialiste_de_l_indre\",\"reserve\",\"cartographies_chateauroux\",\"Critique, réserve ou avis défavorable\"]": {
+      "date": "2026-06-08",
+      "basis": "date explicite citée dans le titre",
+      "title": "Communiqué du PS de l'Indre du 8 juin 2026",
+      "url": "https://www.lanouvellerepublique.fr/indre/chateauroux-metropole/projet-de-data-center-a-ozans-le-ps-de-l-indre-craint-que-le-site-ne-devienne-une-colonie-numerique-des-etats-unis-1780938166",
+      "publisher": "La Nouvelle République"
+    },
+    "[\"cartographies_chateauroux\",\"o_stop_data_center_36\",\"opposition\",\"cartographies_chateauroux\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-10-08",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Oppositions d'habitants et d'anciens élus",
+      "url": "https://www.nouvelobs.com/economie/20261008.OBS119033/nos-villages-ne-sont-pas-des-usines-a-donnees-au-c-ur-de-la-rebellion-contre-les-data-centers-de-google-dans-le-berry.html",
+      "publisher": "Le Nouvel Obs"
+    },
+    "[\"cartographies_chateauroux\",\"o_citoyens_du_berry\",\"opposition\",\"cartographies_chateauroux\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-10-08",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Oppositions d'habitants et d'anciens élus",
+      "url": "https://www.nouvelobs.com/economie/20261008.OBS119033/nos-villages-ne-sont-pas-des-usines-a-donnees-au-c-ur-de-la-rebellion-contre-les-data-centers-de-google-dans-le-berry.html",
+      "publisher": "Le Nouvel Obs"
+    },
+    "[\"cartographies_chateauroux\",\"o_les_soulevements_de_la_terre\",\"opposition\",\"cartographies_chateauroux\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_B-thune\",\"o_citoyens_clim_actifs_des_100_communes\",\"opposition\",\"cartographies_B-thune\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-10-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Demande de débat public adressée au maire de Béthune",
+      "url": "https://www.bluenews.app/bsky/climactifscccc.bsky.social?tab=media",
+      "publisher": "Clim’actifs / Bluenews"
+    },
+    "[\"cartographies_B-thune\",\"o_the_shift_project\",\"reserve\",\"cartographies_B-thune\",\"Critique, réserve ou avis défavorable\"]": {
+      "date": "2026-12-04",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Du gaz pour faire tourner l’IA : « L’industrie des data centers relance l’industrie des fossiles »",
+      "url": "https://reporterre.net/Du-gaz-pour-faire-tourner-l-IA-L-industrie-des-data-centers-relance-l-industrie-des",
+      "publisher": "Reporterre"
+    },
+    "[\"cartographies_B-thune\",\"o_data_for_good\",\"contexte\",\"cartographies_B-thune\",\"Contexte sectoriel / appui indirect\"]": {
+      "date": "2026-12-04",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Du gaz pour faire tourner l’IA : « L’industrie des data centers relance l’industrie des fossiles »",
+      "url": "https://reporterre.net/Du-gaz-pour-faire-tourner-l-IA-L-industrie-des-data-centers-relance-l-industrie-des",
+      "publisher": "Reporterre"
+    },
+    "[\"cartographies_bosquel\",\"o_aprob2v_association_de_protection_du_bosquel_et_des_villages_voisins\",\"opposition\",\"cartographies_bosquel\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Bosquel.xlsx, ressource 19 — Mediacités",
+      "url": "https://www.mediacites.fr/enquete/lille/2026/06/19/data-center-a-10-milliards-au-bosquel-pres-damiens-derriere-lannonce-spectaculaire-des-petits-arrangements-et-des-doutes/",
+      "publisher": "Mediacités"
+    },
+    "[\"cartographies_bosquel\",\"o_patat_preservons_l_avenir_des_terres_amienoises_pour_tout_e_s\",\"opposition\",\"cartographies_bosquel\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-11-04",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+      "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+      "publisher": "Courrier picard"
+    },
+    "[\"cartographies_bosquel\",\"o_stop_ia\",\"opposition\",\"cartographies_bosquel\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-11-04",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+      "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+      "publisher": "Courrier picard"
+    },
+    "[\"cartographies_bosquel\",\"o_anti_tech_resistance\",\"opposition\",\"cartographies_bosquel\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-11-04",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+      "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+      "publisher": "Courrier picard"
+    },
+    "[\"cartographies_bosquel\",\"o_generation_ecologie_mobilisation_locale\",\"opposition\",\"cartographies_bosquel\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-11-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "L’Acte II de la concertation sur le data center du Bosquel s’est déroulé à Flers-sur-Noye",
+      "url": "https://www.courrier-picard.fr/id760662/article/2026-11-19/lacte-ii-de-la-concertation-sur-le-data-center-du-bosquel-sest-deroule-flers-sur",
+      "publisher": "Courrier picard"
+    },
+    "[\"cartographies_bosquel\",\"o_stop_dirty_data_centres\",\"contexte\",\"cartographies_bosquel\",\"Contexte sectoriel / appui indirect\"]": null,
+    "[\"cartographies_bouc_bel_air\",\"o_le_nuage_etait_sous_nos_pieds\",\"opposition\",\"cartographies_bouc_bel_air\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2025-11-07",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Data center MRS6 à Bouc-Bel-Air : réponse à l'enquête publique",
+      "url": "https://lenuageetaitsousnospieds.org/articles/2025-11-07-data-center-mrs6-a-bouc-bel-air-reponse-a-lenquete-publique.html",
+      "publisher": "Le Nuage était sous nos pieds"
+    },
+    "[\"cartographies_bouc_bel_air\",\"o_france_nature_environnement_bouches_du_rhone_fne_13\",\"opposition\",\"cartographies_bouc_bel_air\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2025-11-07",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Data center MRS6 à Bouc-Bel-Air : réponse à l'enquête publique",
+      "url": "https://lenuageetaitsousnospieds.org/articles/2025-11-07-data-center-mrs6-a-bouc-bel-air-reponse-a-lenquete-publique.html",
+      "publisher": "Le Nuage était sous nos pieds"
+    },
+    "[\"cartographies_Fos\",\"o_collectif_tht_13_30\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-10-25",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "L’enquête publique pour le projet de ligne à très haute tension va débuter : « un tsunami d’opposition »",
+      "url": "https://www.midilibre.fr/2026/10/25/lenquete-publique-pour-le-projet-de-ligne-a-tres-haute-tension-tht-a-travers-la-camargue-va-debuter-ils-vont-avoir-un-tsunami-dopposition-13617266.php",
+      "publisher": "Midi Libre"
+    },
+    "[\"cartographies_Fos\",\"o_france_nature_environnement_bouches_du_rhone_fne_13\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2025-06-04",
+      "basis": "date renseignée dans la cartographie",
+      "title": "François Cavallo, comptages avifaune de la THT",
+      "url": "https://www.fne13.fr/tht-la-tierce-expertise-juge-pertinente-la-solution-du-collectif/",
+      "publisher": "FNE Bouches-du-Rhône"
+    },
+    "[\"cartographies_Fos\",\"o_association_sauvegarde_terres_camargue_crau\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-07-14",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Action de l'ASTCC contre les pylônes",
+      "url": "https://www.objectifsud.fr/gard/arles/gard-arles-ligne-tht-les-anti-dressent-un-conteneur-de-12m-de-haut-route-des-saintes-maries-de-la-mer-166905.php",
+      "publisher": "Objectif Sud"
+    },
+    "[\"cartographies_Fos\",\"o_asta\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-10-23",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Arrêté du 16 octobre 2026 approuvant le bilan de concertation préalable à la MECDU",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055009179",
+      "publisher": "Journal officiel / Légifrance"
+    },
+    "[\"cartographies_Fos\",\"o_vigueirat_nature\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-10-23",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Arrêté du 16 octobre 2026 approuvant le bilan de concertation préalable à la MECDU",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055009179",
+      "publisher": "Journal officiel / Légifrance"
+    },
+    "[\"cartographies_Fos\",\"o_agir_pour_la_crau\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-10-23",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Arrêté du 16 octobre 2026 approuvant le bilan de concertation préalable à la MECDU",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055009179",
+      "publisher": "Journal officiel / Légifrance"
+    },
+    "[\"cartographies_Fos\",\"o_nacicca\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2025-11-14",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Grand comptage des oiseaux menacés par la ligne THT – Acte 3",
+      "url": "https://nacicca.org/2025/11/14/grand-comptage-des-oiseaux-menaces-par-la-ligne-tht-acte-3/",
+      "publisher": "NACICCA"
+    },
+    "[\"cartographies_Fos\",\"o_copa_13\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-11-06",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Les agriculteurs camarguais rejettent l’accord national sur les THT",
+      "url": "https://www.lafranceagricole.fr/foncier/amp/article/905725/les-agriculteurs-camarguais-rejettent-l-accord-national-sur-les-lignes-tht",
+      "publisher": "La France agricole"
+    },
+    "[\"cartographies_Fos\",\"o_copa_30\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-11-06",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Les agriculteurs camarguais rejettent l’accord national sur les THT",
+      "url": "https://www.lafranceagricole.fr/foncier/amp/article/905725/les-agriculteurs-camarguais-rejettent-l-accord-national-sur-les-lignes-tht",
+      "publisher": "La France agricole"
+    },
+    "[\"cartographies_Fos\",\"o_aoc_costieres_de_nimes\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-03-05",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Ligne THT : le président des Costières de Nîmes reçu à l'Élysée",
+      "url": "https://www.midilibre.fr/2026/03/05/ligne-tht-entre-jonquieres-saint-vincent-et-fos-le-president-des-costieres-de-nimes-recu-a-lelysee-13255142.php",
+      "publisher": "Midi Libre"
+    },
+    "[\"cartographies_Fos\",\"o_fdsea_jeunes_agriculteurs_13_et_30\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-02-04",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Tribune : La Camargue, la Crau et la Terre d'Argence seront sacrifiées",
+      "url": "https://www.lemonde.fr/idees/article/2026/02/04/la-camargue-la-crau-et-la-terre-d-argence-seront-sacrifiees-sur-l-autel-de-la-reindustrialisation-et-du-developpement-de-l-intelligence-artificielle_6665406_3232.html",
+      "publisher": "Le Monde"
+    },
+    "[\"cartographies_Fos\",\"o_coordination_rurale_bouches_du_rhone\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_chambres_d_agriculture_13_et_30\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-02-04",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Tribune : La Camargue, la Crau et la Terre d'Argence seront sacrifiées",
+      "url": "https://www.lemonde.fr/idees/article/2026/02/04/la-camargue-la-crau-et-la-terre-d-argence-seront-sacrifiees-sur-l-autel-de-la-reindustrialisation-et-du-developpement-de-l-intelligence-artificielle_6665406_3232.html",
+      "publisher": "Le Monde"
+    },
+    "[\"cartographies_Fos\",\"o_aop_foin_de_crau\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_igp_riz_de_camargue\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_lpo\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-05-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Camargue : appel à l'État contre la ligne THT",
+      "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+      "publisher": "Réseau des Grands Sites de France"
+    },
+    "[\"cartographies_Fos\",\"o_wwf_france\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-05-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Camargue : appel à l'État contre la ligne THT",
+      "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+      "publisher": "Réseau des Grands Sites de France"
+    },
+    "[\"cartographies_Fos\",\"o_tour_du_valat\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_cen_paca\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_snpn\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-02-01",
+      "basis": "date renseignée dans la cartographie",
+      "title": "SNPN mobilisée contre le projet de ligne THT aérienne",
+      "url": "https://www.snpn.com/ligne-tres-haute-tension-en-camargue-la-snpn-mobilisee-pour-le-vivant/",
+      "publisher": "Société nationale de protection de la nature"
+    },
+    "[\"cartographies_Fos\",\"o_reseau_des_grands_sites_de_france\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-05-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Camargue : appel à l'État contre la ligne THT",
+      "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+      "publisher": "Réseau des Grands Sites de France"
+    },
+    "[\"cartographies_Fos\",\"o_ramsar_france_reserves_naturelles_de_france_fiche_commune\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-05-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Camargue : appel à l'État contre la ligne THT",
+      "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+      "publisher": "Réseau des Grands Sites de France"
+    },
+    "[\"cartographies_Fos\",\"o_pnr_de_camargue\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-09-26",
+      "basis": "date renseignée dans la cartographie",
+      "title": "La présidente du Parc de Camargue contre la THT",
+      "url": "https://www.laprovence.com/article/ecoplanete/73628768081963/la-presidente-du-parc-de-camargue-rappelle-le-role-de-l-instance-dans-le-combat-contre-la-tht?id=73628768081963",
+      "publisher": "La Provence"
+    },
+    "[\"cartographies_Fos\",\"o_acen\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_mab_france\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-05-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Camargue : appel à l'État contre la ligne THT",
+      "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+      "publisher": "Réseau des Grands Sites de France"
+    },
+    "[\"cartographies_Fos\",\"o_la_camargue_a_l_unesco\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-10-02",
+      "basis": "date renseignée dans la cartographie",
+      "title": "La Camargue à l'Unesco : soutien régional et inquiétudes THT",
+      "url": "https://www.objectifsud.fr/actualites/camargue-loccitanie-soutient-le-projet-unesco-mais-la-ligne-tht-inquiete-170059.php",
+      "publisher": "Objectif Sud"
+    },
+    "[\"cartographies_Fos\",\"o_ville_d_arles_conseil_municipal\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": {
+      "date": "2026-09-24",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Arles : avis défavorable à la dérogation littorale de la THT",
+      "url": "https://www.laprovence.com/article/politique/70357493206376/derogation-a-la-loi-littoral-pour-installer-la-ligne-tht-la-municipalite-d-arles-emet-un-avis-defavorable?id=70357493206376",
+      "publisher": "La Provence"
+    },
+    "[\"cartographies_Fos\",\"o_par_ce_passage_infranchi\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_extinction_rebellion_arles\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_parti_de_gauche_du_gard\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_ville_de_beaucaire\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Fos\",\"o_cci_du_gard\",\"opposition\",\"cartographies_Fos\",\"Opposition au tracé aérien\"]": null,
+    "[\"cartographies_Gascogne\",\"o_stop_tht_40\",\"opposition\",\"cartographies_Gascogne\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2025-10-23",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Une catastrophe environnementale : conflit autour de la ligne THT",
+      "url": "https://vert.eco/energie/une-catastrophe-environnementale-dans-les-landes-le-projet-franco-espagnol-de-ligne-a-tres-haute-tension-met-le-feu-aux-poudres/",
+      "publisher": "Vert"
+    },
+    "[\"cartographies_Gascogne\",\"o_landes_atlantique_environnement_lae\",\"reserve\",\"cartographies_Gascogne\",\"Critique, réserve ou avis défavorable\"]": {
+      "date": "2024-01-23",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Projet RTE dans les Landes : deux associations saisissent le Conseil d’État",
+      "url": "https://www.sudouest.fr/environnement/projet-rte-dans-les-landes-deux-associations-saisissent-le-conseil-d-etat-18280164.php",
+      "publisher": "Sud Ouest"
+    },
+    "[\"cartographies_Gascogne\",\"o_sepanso_40\",\"recours\",\"cartographies_Gascogne\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2024-01-23",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Projet RTE dans les Landes : deux associations saisissent le Conseil d’État",
+      "url": "https://www.sudouest.fr/environnement/projet-rte-dans-les-landes-deux-associations-saisissent-le-conseil-d-etat-18280164.php",
+      "publisher": "Sud Ouest"
+    },
+    "[\"cartographies_Gascogne\",\"o_sea_shepherd_france\",\"reserve\",\"cartographies_Gascogne\",\"Critique, réserve ou avis défavorable\"]": {
+      "date": "2025-04-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Paul Watson dans les Landes avec les opposants à la ligne THT",
+      "url": "https://www.sudouest.fr/environnement/si-l-ocean-meurt-nous-mourrons-avec-lui-paul-watson-dans-les-landes-avec-les-opposants-a-la-ligne-tht-24203322.php",
+      "publisher": "Sud Ouest"
+    },
+    "[\"cartographies_Gascogne\",\"o_cgt_position_rapportee\",\"reserve\",\"cartographies_Gascogne\",\"Critique, réserve ou avis défavorable\"]": {
+      "date": "2026-06-10",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Interconnexion Golfe de Gascogne : Van Laar répond aux accusations de la CGT",
+      "url": "https://www.meretmarine.com/fr/marine-marchande/interconnexion-golfe-de-gascogne-van-laar-repond-aux-accusations-de-la-cgt",
+      "publisher": "Mer et Marine"
+    },
+    "[\"cartographies_Gascogne\",\"o_conseil_national_de_la_protection_de_la_nature_cnpn\",\"reserve\",\"cartographies_Gascogne\",\"Avis institutionnel défavorable historique (2022)\"]": {
+      "date": "2022-08-22",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Avis du CNPN du 22 août 2022",
+      "url": "https://www.avis-biodiversite.developpement-durable.gouv.fr/IMG/pdf/2022-06-13f-00724_interco_elect_fr_espagne_golfe_de_gascogne_33_avis_du_08_22.pdf",
+      "publisher": "Conseil national de la protection de la nature"
+    },
+    "[\"cartographies_Gascogne\",\"o_landes_aquitaine_environnement\",\"recours\",\"cartographies_Gascogne\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2024-01-23",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Projet RTE dans les Landes : deux associations saisissent le Conseil d’État",
+      "url": "https://www.sudouest.fr/environnement/projet-rte-dans-les-landes-deux-associations-saisissent-le-conseil-d-etat-18280164.php",
+      "publisher": "Sud Ouest"
+    },
+    "[\"cartographies_Gascogne\",\"o_commune_de_seignosse\",\"opposition\",\"cartographies_Gascogne\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_Gascogne\",\"o_commune_de_capbreton\",\"recours\",\"cartographies_Gascogne\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2024-07-11",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Jugement du 11 juillet 2024, n° 2400534",
+      "url": "https://justice.pappers.fr/decision/002fd64c15258f522f23c33cf25bae8f3c399d95",
+      "publisher": "Tribunal administratif de Bordeaux (Pappers Justice)"
+    },
+    "[\"cartographies_les_pennes_mirabeau\",\"o_collectif_non_au_data_center\",\"opposition\",\"cartographies_les_pennes_mirabeau\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_les_pennes_mirabeau\",\"o_ciq_des_pallieres\",\"opposition\",\"cartographies_les_pennes_mirabeau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-04-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Un recours contre le projet de data center aux Pennes-Mirabeau fragilise les plans du maire",
+      "url": "https://marsactu.fr/un-recours-contre-le-projet-de-data-center-aux-pennes-mirabeau-fragilise-les-plans-du-maire/",
+      "publisher": "Marsactu"
+    },
+    "[\"cartographies_les_pennes_mirabeau\",\"o_ciq_sybilles_amphoux\",\"opposition\",\"cartographies_les_pennes_mirabeau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-07-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Face aux risques d'incendie, trois associations s'opposent à un projet de data center",
+      "url": "https://next.ink/brief-article/face-aux-risques-dincendie-trois-associations-sopposent-a-un-projet-de-data-center/",
+      "publisher": "Next"
+    },
+    "[\"cartographies_les_pennes_mirabeau\",\"o_le_nuage_etait_sous_nos_pieds\",\"opposition\",\"cartographies_les_pennes_mirabeau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-07-28",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Data center aux Pennes-Mirabeau : nos vies plutôt que leurs incendies",
+      "url": "https://lenuageetaitsousnospieds.org/articles/2026-07-28-data-center-aux-pennes-mirabeau-nos-vies-plutot-que-leurs-incendies.html",
+      "publisher": "Le Nuage était sous nos pieds"
+    },
+    "[\"cartographies_les_pennes_mirabeau\",\"o_data_for_good\",\"recours\",\"cartographies_les_pennes_mirabeau\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-07-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Face aux risques d'incendie, trois associations s'opposent à un projet de data center",
+      "url": "https://next.ink/brief-article/face-aux-risques-dincendie-trois-associations-sopposent-a-un-projet-de-data-center/",
+      "publisher": "Next"
+    },
+    "[\"cartographies_les_pennes_mirabeau\",\"o_mnle_reseau_humanite_et_nature\",\"recours\",\"cartographies_les_pennes_mirabeau\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-07-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Face aux risques d'incendie, trois associations s'opposent à un projet de data center",
+      "url": "https://next.ink/brief-article/face-aux-risques-dincendie-trois-associations-sopposent-a-un-projet-de-data-center/",
+      "publisher": "Next"
+    },
+    "[\"cartographies_les_pennes_mirabeau\",\"o_commune_de_saint_victoret\",\"reserve\",\"cartographies_les_pennes_mirabeau\",\"Critique, réserve ou avis défavorable\"]": {
+      "date": "2026-04-16",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Change of mayor prompts appeal against data center planned in Provence, France",
+      "url": "https://www.datacenterdynamics.com/en/news/change-of-mayor-prompts-appeal-against-data-center-planned-in-provence-france/",
+      "publisher": "Data Center Dynamics"
+    },
+    "[\"cartographies_les_pennes_mirabeau\",\"o_france_nature_environnement_bouches_du_rhone_fne_13\",\"recours\",\"cartographies_les_pennes_mirabeau\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-07-29",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Face aux risques d'incendie, trois associations s'opposent à un projet de data center",
+      "url": "https://next.ink/brief-article/face-aux-risques-dincendie-trois-associations-sopposent-a-un-projet-de-data-center/",
+      "publisher": "Next"
+    },
+    "[\"cartographies_petit-landau\",\"o_ia_pas_moyen\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"cartographies_petit-landau\",\"o_alsace_nature\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-03",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Prise de position concernant le projet de construction du méga-centre de données Microsoft à Petit-Landau / Hombourg",
+      "url": "https://www.nabu-freiburg.de/app/download/8616391063/Stellungnahme_Bilingue_NABU_Freiburg_Mit_Logo-Kopie.pdf?t=1783503614",
+      "publisher": "NABU Freiburg e.V."
+    },
+    "[\"cartographies_petit-landau\",\"o_alter_alsace_energies\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_petit-landau\",\"o_confederation_paysanne_d_alsace\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"cartographies_petit-landau\",\"o_conseil_municipal_de_bantzenheim\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-07-03",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Implantation d'un centre de données : l'enquête publique est finie, le débat reste ouvert",
+      "url": "https://www.dna.fr/economie/2026/07/03/implantation-d-un-centre-de-donnees-l-enquete-publique-est-finie-le-debat-reste-ouvert",
+      "publisher": "DNA"
+    },
+    "[\"cartographies_petit-landau\",\"o_stop_fessenheim\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"cartographies_petit-landau\",\"o_attac_68\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-22",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "90 manifestants, Michel de Dietwiller",
+      "url": "https://www.dna.fr/economie/2026/06/22/90-personnes-mobilisees-contre-le-projet-de-centre-de-donnees",
+      "publisher": "DNA"
+    },
+    "[\"cartographies_petit-landau\",\"o_extinction_rebellion_alsace\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"cartographies_petit-landau\",\"o_les_soulevements_de_la_terre\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"cartographies_petit-landau\",\"o_eau_en_danger\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"cartographies_petit-landau\",\"o_climat_3f\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-22",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "90 manifestants, Michel de Dietwiller",
+      "url": "https://www.dna.fr/economie/2026/06/22/90-personnes-mobilisees-contre-le-projet-de-centre-de-donnees",
+      "publisher": "DNA"
+    },
+    "[\"cartographies_petit-landau\",\"o_groupe_mulhouse_en_commun_m2a\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-10-14",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Conseil M2A 12 octobre, votes et critiques",
+      "url": "https://www.alterpresse68.info/2026/10/14/data-center-de-petit-landau-mulhouse-agglo-declare-le-projet-dinteret-general-les-opposants-ne-desarment-pas/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"cartographies_petit-landau\",\"o_groupe_nous_sommes_mulhouse_m2a\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-10-14",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Conseil M2A 12 octobre, votes et critiques",
+      "url": "https://www.alterpresse68.info/2026/10/14/data-center-de-petit-landau-mulhouse-agglo-declare-le-projet-dinteret-general-les-opposants-ne-desarment-pas/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"cartographies_petit-landau\",\"o_nabu_freiburg_e_v\",\"opposition\",\"cartographies_petit-landau\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-06-03",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Prise de position concernant le projet de construction du méga-centre de données Microsoft à Petit-Landau / Hombourg",
+      "url": "https://www.nabu-freiburg.de/app/download/8616391063/Stellungnahme_Bilingue_NABU_Freiburg_Mit_Logo-Kopie.pdf?t=1783503614",
+      "publisher": "NABU Freiburg e.V."
+    },
+    "[\"cartographies_poulainville\",\"o_les_ecologistes_hauts_de_france_delegation_regionale\",\"contexte\",\"cartographies_poulainville\",\"Critique régionale, sans opposition locale établie\"]": {
+      "date": "2026-11-06",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Mobilisation contre les datacenters du week-end du 7-8 novembre",
+      "url": "https://lesecologisteshdf.fr/2026/11/06/mobilisation-contre-les-datacenters-du-week-end-du-7-8-novembre/",
+      "publisher": "Les Écologistes Hauts-de-France — Katy Vuylsteker"
+    },
+    "[\"cartographies_besse\",\"o_collectif_vivantes\",\"opposition\",\"cartographies_besse\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2025-02-07",
+      "basis": "date renseignée dans la cartographie",
+      "title": "La société Eclairion va investir 600 millions d'euros à Bessé-sur-Braye, 80 emplois prévus sur l'ancien site Arjowiggins",
+      "url": "https://www.ici.fr/infos/economie-social/la-societe-eclairion-va-investir-600-millions-d-euros-a-besse-sur-braye-80-emplois-prevus-sur-l-ancien-site-arjowiggins-2517203",
+      "publisher": "ici Sarthe"
+    },
+    "[\"cartographies_besse\",\"o_france_nature_environnement_sarthe\",\"recours\",\"cartographies_besse\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-09-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+      "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+      "publisher": "Sweet FM"
+    },
+    "[\"cartographies_besse\",\"o_france_nature_environnement\",\"contexte\",\"cartographies_besse\",\"Contexte sectoriel / appui indirect\"]": {
+      "date": "2026-09-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+      "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+      "publisher": "Sweet FM"
+    },
+    "[\"cartographies_besse\",\"o_attac_national\",\"recours\",\"cartographies_besse\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-09-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+      "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+      "publisher": "Sweet FM"
+    },
+    "[\"cartographies_besse\",\"o_attac_72\",\"recours\",\"cartographies_besse\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-10-02",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Tribunal administratif d'Orléans, 2 octobre 2026, 2605354",
+      "url": "https://justice.pappers.fr/decision/58459d44bf939cbff6b17d278a1016f9872536fb",
+      "publisher": "Tribunal administratif d’Orléans / Pappers"
+    },
+    "[\"cartographies_celtic\",\"o_uplift\",\"contexte\",\"cartographies_celtic\",\"Critique des data centers, pas du Celtic\"]": {
+      "date": "2021-09-28",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Don't let Big Tech steal our light — campagne data centres",
+      "url": "https://www.uplift.ie/dont-let-big-tech-steal-your-light/",
+      "publisher": "Uplift"
+    },
+    "[\"cartographies_celtic\",\"o_don_t_let_big_tech_steal_our_light\",\"contexte\",\"cartographies_celtic\",\"Critique des data centers, pas du Celtic\"]": {
+      "date": "2021-09-28",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Don't let Big Tech steal our light — campagne data centres",
+      "url": "https://www.uplift.ie/dont-let-big-tech-steal-your-light/",
+      "publisher": "Uplift"
+    },
+    "[\"cartographies_eguzon\",\"o_parti_socialiste_de_l_indre\",\"reserve\",\"cartographies_eguzon\",\"Questionnement sur les bénéficiaires de la ligne\"]": {
+      "date": "2026-06-08",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Projet de data center à Ozans : le PS de l’Indre craint que le site ne devienne « une colonie numérique des États-Unis »",
+      "url": "https://www.lanouvellerepublique.fr/indre/chateauroux-metropole/projet-de-data-center-a-ozans-le-ps-de-l-indre-craint-que-le-site-ne-devienne-une-colonie-numerique-des-etats-unis-1780938166",
+      "publisher": "La Nouvelle République"
+    },
+    "[\"cartographies_Fouju\",\"o_fne_77\",\"recours\",\"cartographies_Fouju\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-11-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Datacenter de Fouju – Réponse à Campus IA",
+      "url": "https://fne77.fr/wp-content/uploads/2026/11/droit-de-reponse-Rep-DC-Fouju-112026.pdf",
+      "publisher": "FNE Seine-et-Marne"
+    },
+    "[\"cartographies_Fouju\",\"o_fne_idf\",\"recours\",\"cartographies_Fouju\",\"Recours / contestation juridictionnelle documentée\"]": null,
+    "[\"cartographies_Fouju\",\"o_les_soulevements_de_la_terre\",\"opposition\",\"cartographies_Fouju\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-11-02",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Tout le monde déteste les data centers (et l’IA)",
+      "url": "https://www.terrestres.org/2026/11/02/tout-le-monde-deteste-les-data-centers-et-lia/",
+      "publisher": "Terrestres"
+    },
+    "[\"cartographies_Fouju\",\"o_confederation_paysanne_77\",\"opposition\",\"cartographies_Fouju\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-11-02",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Tout le monde déteste les data centers (et l’IA)",
+      "url": "https://www.terrestres.org/2026/11/02/tout-le-monde-deteste-les-data-centers-et-lia/",
+      "publisher": "Terrestres"
+    },
+    "[\"cartographies_Fouju\",\"o_confederation_paysanne_idf\",\"recours\",\"cartographies_Fouju\",\"Recours / contestation juridictionnelle documentée\"]": null,
+    "[\"cartographies_Fouju\",\"o_lpo_77\",\"opposition\",\"cartographies_Fouju\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_Fouju\",\"o_solidaires\",\"opposition\",\"cartographies_Fouju\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_Fouju\",\"o_alliance_ecologique_et_sociale\",\"opposition\",\"cartographies_Fouju\",\"Opposition / mobilisation documentée\"]": null,
+    "[\"cartographies_Fouju\",\"o_les_amis_de_la_terre_france\",\"recours\",\"cartographies_Fouju\",\"Recours / contestation juridictionnelle documentée\"]": null,
+    "[\"cartographies_Fouju\",\"o_stop_campus_ia\",\"opposition\",\"cartographies_Fouju\",\"Opposition / mobilisation documentée\"]": {
+      "date": "2026-11-02",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Tout le monde déteste les data centers (et l’IA)",
+      "url": "https://www.terrestres.org/2026/11/02/tout-le-monde-deteste-les-data-centers-et-lia/",
+      "publisher": "Terrestres"
+    },
+    "[\"cartographies_Fouju\",\"o_terres_de_luttes\",\"contexte\",\"cartographies_Fouju\",\"Contexte sectoriel / appui indirect\"]": null,
+    "[\"cartographies_Fouju\",\"o_r_e_n_a_r_d\",\"recours\",\"cartographies_Fouju\",\"Recours / contestation juridictionnelle documentée\"]": null,
+    "[\"cartographies_Fouju\",\"o_terre_de_liens_ile_de_france\",\"recours\",\"cartographies_Fouju\",\"Recours / contestation juridictionnelle documentée\"]": null,
+    "[\"Cartographies_Amiens\",\"o_stop_tht_76_80\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-06-10",
+      "basis": "date renseignée dans la cartographie",
+      "title": "« Détruire 10 hectares de forêt est une hérésie » : les oppositions au projet THT",
+      "url": "https://www.leparisien.fr/seine-maritime-76/detruire-10-hectares-de-foret-est-une-heresie-la-future-ligne-a-tres-haute-tension-entre-la-normandie-et-amiens-rencontre-de-la-resistance-10-06-2026-H65DWGLB3RHADNB3PCSDI3VKDA.php",
+      "publisher": "Le Parisien"
+    },
+    "[\"Cartographies_Amiens\",\"o_gnsa_reseau_de_defense_des_arbres\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_aves_france_agir_pour_le_vivant_et_les_especes_sauvages\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_belle_normandie_environnement\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_les_amis_de_la_terre_normandie\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_association_nationale_pour_la_biodiversite_anb\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_association_pour_la_protection_de_l_environnement_de_criel_et_du_pays_d_yeres_apecpy\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_sans_offshore_a_l_horizon\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_association_de_sauvegarde_du_patrimoine_inchevillois_aspi\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_association_sauvegarde_des_cotes_d_opale_picarde_et_d_albatre_scopa\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_urgences_patrimoine\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"Cartographies_Amiens\",\"o_commune_de_millebosc\",\"recours\",\"Cartographies_Amiens\",\"Recours / contestation juridictionnelle documentée\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"cartographies_dunkerque_loon_plage\",\"o_france_nature_environnement\",\"reserve\",\"cartographies_dunkerque_loon_plage\",\"Recours envisagé, dépôt non établi\"]": {
+      "date": "2026-09-25",
+      "basis": "date renseignée dans la cartographie",
+      "title": "La fronde anti-data centers s’organise en France pour peser dans le débat public",
+      "url": "https://www.lalettre.fr/fr/politique_lobbying/2026/09/25/la-fronde-anti-data-centers-s-organise-en-france-pour-peser-dans-le-debat-public,110883783-art",
+      "publisher": "La Lettre"
+    },
+    "[\"cartographies_dunkerque_loon_plage\",\"o_les_amis_de_la_terre_france\",\"reserve\",\"cartographies_dunkerque_loon_plage\",\"Recours envisagé, dépôt non établi\"]": {
+      "date": "2026-09-25",
+      "basis": "date renseignée dans la cartographie",
+      "title": "La fronde anti-data centers s’organise en France pour peser dans le débat public",
+      "url": "https://www.lalettre.fr/fr/politique_lobbying/2026/09/25/la-fronde-anti-data-centers-s-organise-en-france-pour-peser-dans-le-debat-public,110883783-art",
+      "publisher": "La Lettre"
+    },
+    "[\"cartographies_dunkerque_loon_plage\",\"o_stop_dirty_data_centres\",\"contexte\",\"cartographies_dunkerque_loon_plage\",\"Contexte sectoriel / appui indirect\"]": {
+      "date": "2026-11-07",
+      "basis": "date explicite citée dans le titre",
+      "title": "Journées européennes d’action des 6 et 7 novembre 2026",
+      "url": "https://stopdirtydatacentres.eu/",
+      "publisher": "Stop Dirty Data Centres"
+    },
+    "[\"cartographies_dunkerque_loon_plage\",\"o_les_ecologistes_hauts_de_france_delegation_regionale\",\"contexte\",\"cartographies_dunkerque_loon_plage\",\"Contexte sectoriel / appui indirect\"]": {
+      "date": "2026-11-12",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Pour un moratoire régional sur les projets de data centers",
+      "url": "https://lesecologisteshdf.fr/deliberation/pour-un-moratoire-regional-sur-les-projets-de-data-centers/",
+      "publisher": "Les Écologistes Hauts-de-France"
+    },
+    "[\"cartographies_bosquel\",\"o_stop_tht_76_80\",\"contexte\",\"cartographies_bosquel\",\"Intervention dans la controverse du campus ; opposition à la ligne distincte\"]": {
+      "date": "2026-11-08",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "IA, Data center, éoliennes, ligne haute tension… Le Bosquel concentre les luttes le temps d’un dimanche",
+      "url": "https://www.courrier-picard.fr/id758020/article/2026-11-08/ia-data-center-eoliennes-ligne-haute-tension-le-bosquel-concentre-les-luttes-le",
+      "publisher": "Courrier picard"
+    },
+    "[\"Cartographies_Amiens\",\"o_aprob2v_association_de_protection_du_bosquel_et_des_villages_voisins\",\"contexte\",\"Cartographies_Amiens\",\"Mobilisation contre le campus mentionnée ; aucune position propre sur la ligne établie\"]": {
+      "date": "2026-11-08",
+      "basis": "date renseignée dans la cartographie",
+      "title": "IA, Data center, éoliennes, ligne haute tension… Le Bosquel concentre les luttes le temps d’un dimanche",
+      "url": "https://www.courrier-picard.fr/id758020/article/2026-11-08/ia-data-center-eoliennes-ligne-haute-tension-le-bosquel-concentre-les-luttes-le",
+      "publisher": "Courrier Picard"
+    },
+    "[\"o_citoyens_du_berry\",\"o_ozans_dire_non\",\"relation\",\"cartographies_chateauroux\",\"Appel commun documenté\"]": null,
+    "[\"o_confederation_paysanne_indre\",\"o_ozans_dire_non\",\"relation\",\"cartographies_chateauroux\",\"Appel commun documenté\"]": null,
+    "[\"o_les_soulevements_de_la_terre\",\"o_ozans_dire_non\",\"relation\",\"cartographies_chateauroux\",\"Appel commun documenté\"]": null,
+    "[\"o_patat_preservons_l_avenir_des_terres_amienoises_pour_tout_e_s\",\"o_aprob2v_association_de_protection_du_bosquel_et_des_villages_voisins\",\"relation\",\"cartographies_bosquel\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-11-04",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+      "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+      "publisher": "Courrier picard"
+    },
+    "[\"o_stop_ia\",\"o_aprob2v_association_de_protection_du_bosquel_et_des_villages_voisins\",\"relation\",\"cartographies_bosquel\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-11-04",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+      "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+      "publisher": "Courrier picard"
+    },
+    "[\"o_anti_tech_resistance\",\"o_aprob2v_association_de_protection_du_bosquel_et_des_villages_voisins\",\"relation\",\"cartographies_bosquel\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-11-04",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+      "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+      "publisher": "Courrier picard"
+    },
+    "[\"o_generation_ecologie_mobilisation_locale\",\"o_aprob2v_association_de_protection_du_bosquel_et_des_villages_voisins\",\"relation\",\"cartographies_bosquel\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-11-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "L’Acte II de la concertation sur le data center du Bosquel s’est déroulé à Flers-sur-Noye",
+      "url": "https://www.courrier-picard.fr/id760662/article/2026-11-19/lacte-ii-de-la-concertation-sur-le-data-center-du-bosquel-sest-deroule-flers-sur",
+      "publisher": "Courrier picard"
+    },
+    "[\"o_collectif_tht_13_30\",\"o_tour_du_valat\",\"relation\",\"cartographies_Fos\",\"Appui / solidarité déclarée\"]": null,
+    "[\"o_extinction_rebellion_arles\",\"o_nacicca\",\"relation\",\"cartographies_Fos\",\"Coorganisation ponctuelle\"]": null,
+    "[\"o_par_ce_passage_infranchi\",\"o_nacicca\",\"relation\",\"cartographies_Fos\",\"Coorganisation ponctuelle\"]": null,
+    "[\"o_ville_de_beaucaire\",\"o_collectif_tht_13_30\",\"relation\",\"cartographies_Fos\",\"Participation à une réunion\"]": null,
+    "[\"o_france_nature_environnement_bouches_du_rhone_fne_13\",\"o_data_for_good\",\"relation\",\"cartographies_les_pennes_mirabeau\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-07-28",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Data center aux Pennes-Mirabeau : nos vies plutôt que leurs incendies",
+      "url": "https://lenuageetaitsousnospieds.org/articles/2026-07-28-data-center-aux-pennes-mirabeau-nos-vies-plutot-que-leurs-incendies.html",
+      "publisher": "Le Nuage était sous nos pieds"
+    },
+    "[\"o_alsace_nature\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": null,
+    "[\"o_alter_alsace_energies\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": null,
+    "[\"o_confederation_paysanne_d_alsace\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"o_stop_fessenheim\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"o_attac_68\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-06-22",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "90 manifestants, Michel de Dietwiller",
+      "url": "https://www.dna.fr/economie/2026/06/22/90-personnes-mobilisees-contre-le-projet-de-centre-de-donnees",
+      "publisher": "DNA"
+    },
+    "[\"o_extinction_rebellion_alsace\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"o_les_soulevements_de_la_terre\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"o_eau_en_danger\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-06-19",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "Organisations mobilisées contre le data center",
+      "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+      "publisher": "Alterpresse 68"
+    },
+    "[\"o_climat_3f\",\"o_ia_pas_moyen\",\"relation\",\"cartographies_petit-landau\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-06-22",
+      "basis": "date explicite dans l’URL de la source",
+      "title": "90 manifestants, Michel de Dietwiller",
+      "url": "https://www.dna.fr/economie/2026/06/22/90-personnes-mobilisees-contre-le-projet-de-centre-de-donnees",
+      "publisher": "DNA"
+    },
+    "[\"o_nabu_freiburg_e_v\",\"o_alsace_nature\",\"relation\",\"cartographies_petit-landau\",\"Appui / solidarité déclarée\"]": {
+      "date": "2026-06-03",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Prise de position concernant le projet de construction du méga-centre de données Microsoft à Petit-Landau / Hombourg",
+      "url": "https://www.nabu-freiburg.de/app/download/8616391063/Stellungnahme_Bilingue_NABU_Freiburg_Mit_Logo-Kopie.pdf?t=1783503614",
+      "publisher": "NABU Freiburg e.V."
+    },
+    "[\"o_france_nature_environnement_sarthe\",\"o_collectif_vivantes\",\"relation\",\"cartographies_besse\",\"Soutien documenté\"]": {
+      "date": "2026-09-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+      "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+      "publisher": "Sweet FM"
+    },
+    "[\"o_france_nature_environnement\",\"o_collectif_vivantes\",\"relation\",\"cartographies_besse\",\"Soutien documenté\"]": {
+      "date": "2026-09-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+      "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+      "publisher": "Sweet FM"
+    },
+    "[\"o_attac_national\",\"o_collectif_vivantes\",\"relation\",\"cartographies_besse\",\"Mobilisation commune / participation rapportée\"]": {
+      "date": "2026-09-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+      "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+      "publisher": "Sweet FM"
+    },
+    "[\"o_attac_72\",\"o_collectif_vivantes\",\"relation\",\"cartographies_besse\",\"Soutien documenté\"]": {
+      "date": "2026-09-18",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+      "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+      "publisher": "Sweet FM"
+    },
+    "[\"o_uplift\",\"o_don_t_let_big_tech_steal_our_light\",\"relation\",\"cartographies_celtic\",\"Campagne portée par Uplift\"]": {
+      "date": "2021-09-28",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Don't let Big Tech steal our light — campagne data centres",
+      "url": "https://www.uplift.ie/dont-let-big-tech-steal-your-light/",
+      "publisher": "Uplift"
+    },
+    "[\"o_fne_77\",\"o_stop_campus_ia\",\"relation\",\"cartographies_Fouju\",\"Mobilisation commune / participation rapportée\"]": null,
+    "[\"o_fne_idf\",\"o_stop_campus_ia\",\"relation\",\"cartographies_Fouju\",\"Mobilisation commune / participation rapportée\"]": null,
+    "[\"o_confederation_paysanne_idf\",\"o_stop_campus_ia\",\"relation\",\"cartographies_Fouju\",\"Mobilisation commune / participation rapportée\"]": null,
+    "[\"o_les_amis_de_la_terre_france\",\"o_stop_campus_ia\",\"relation\",\"cartographies_Fouju\",\"Mobilisation commune / participation rapportée\"]": null,
+    "[\"o_r_e_n_a_r_d\",\"o_stop_campus_ia\",\"relation\",\"cartographies_Fouju\",\"Mobilisation commune / participation rapportée\"]": null,
+    "[\"o_terre_de_liens_ile_de_france\",\"o_stop_campus_ia\",\"relation\",\"cartographies_Fouju\",\"Mobilisation commune / participation rapportée\"]": null,
+    "[\"o_stop_tht_76_80\",\"o_gnsa_reseau_de_defense_des_arbres\",\"relation\",\"Cartographies_Amiens\",\"Soutien documenté\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_aves_france_agir_pour_le_vivant_et_les_especes_sauvages\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_belle_normandie_environnement\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_les_amis_de_la_terre_normandie\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_association_nationale_pour_la_biodiversite_anb\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_association_pour_la_protection_de_l_environnement_de_criel_et_du_pays_d_yeres_apecpy\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_sans_offshore_a_l_horizon\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_association_de_sauvegarde_du_patrimoine_inchevillois_aspi\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_association_sauvegarde_des_cotes_d_opale_picarde_et_d_albatre_scopa\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_urgences_patrimoine\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    },
+    "[\"o_stop_tht_76_80\",\"o_commune_de_millebosc\",\"relation\",\"Cartographies_Amiens\",\"Co-requérants (même procédure)\"]": {
+      "date": "2026-08-27",
+      "basis": "date renseignée dans la cartographie",
+      "title": "Ordonnance du 27 août 2026, n° 2604120",
+      "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+      "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+    }
+  },
+  "organizations": {
+    "o_ozans_dire_non": {
+      "date": "2026-11-20",
+      "source": {
+        "date": "2026-11-20",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "En France, les data centers ont la folie des grandeurs",
+        "url": "https://www.leparisien.fr/societe/lia-generative-change-la-donne-en-france-les-data-centers-ont-la-folie-des-grandeurs-20-11-2026-73VDQDCWPBEVVA2CWNWSLRFPVI.php",
+        "publisher": "Le Parisien"
+      },
+      "project": "cartographies_chateauroux"
+    },
+    "o_les_ecologistes_indre": {
+      "date": "2026-05-30",
+      "source": {
+        "date": "2026-05-30",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "À Châteauroux, la contestation contre le projet de data center de Google s’organise",
+        "url": "https://www.lemonde.fr/economie/article/2026/05/30/a-chateauroux-la-contestation-contre-le-projet-de-data-center-de-google-s-organise_6695249_3234.html",
+        "publisher": "Le Monde"
+      },
+      "project": "cartographies_chateauroux"
+    },
+    "o_chateauroux_humaniste_ecologique_et_sociale": {
+      "date": "2026-06-30",
+      "source": {
+        "date": "2026-06-30",
+        "basis": "date explicite citée dans le titre",
+        "title": "Vote et désaccords au conseil communautaire du 30 juin 2026",
+        "url": "https://www.lanouvellerepublique.fr/chateauroux/on-ne-peut-pas-passer-a-cote-de-ca-le-debat-sur-le-futur-data-center-google-divise-au-conseil-communautaire-de-chateauroux-1782919294",
+        "publisher": "La Nouvelle République"
+      },
+      "project": "cartographies_chateauroux"
+    },
+    "o_parti_socialiste_de_l_indre": {
+      "date": "2026-06-08",
+      "source": {
+        "date": "2026-06-08",
+        "basis": "date explicite citée dans le titre",
+        "title": "Communiqué du PS de l'Indre du 8 juin 2026",
+        "url": "https://www.lanouvellerepublique.fr/indre/chateauroux-metropole/projet-de-data-center-a-ozans-le-ps-de-l-indre-craint-que-le-site-ne-devienne-une-colonie-numerique-des-etats-unis-1780938166",
+        "publisher": "La Nouvelle République"
+      },
+      "project": "cartographies_chateauroux"
+    },
+    "o_stop_data_center_36": {
+      "date": "2026-10-08",
+      "source": {
+        "date": "2026-10-08",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Oppositions d'habitants et d'anciens élus",
+        "url": "https://www.nouvelobs.com/economie/20261008.OBS119033/nos-villages-ne-sont-pas-des-usines-a-donnees-au-c-ur-de-la-rebellion-contre-les-data-centers-de-google-dans-le-berry.html",
+        "publisher": "Le Nouvel Obs"
+      },
+      "project": "cartographies_chateauroux"
+    },
+    "o_citoyens_du_berry": {
+      "date": "2026-10-08",
+      "source": {
+        "date": "2026-10-08",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Oppositions d'habitants et d'anciens élus",
+        "url": "https://www.nouvelobs.com/economie/20261008.OBS119033/nos-villages-ne-sont-pas-des-usines-a-donnees-au-c-ur-de-la-rebellion-contre-les-data-centers-de-google-dans-le-berry.html",
+        "publisher": "Le Nouvel Obs"
+      },
+      "project": "cartographies_chateauroux"
+    },
+    "o_citoyens_clim_actifs_des_100_communes": {
+      "date": "2026-10-27",
+      "source": {
+        "date": "2026-10-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Demande de débat public adressée au maire de Béthune",
+        "url": "https://www.bluenews.app/bsky/climactifscccc.bsky.social?tab=media",
+        "publisher": "Clim’actifs / Bluenews"
+      },
+      "project": "cartographies_B-thune"
+    },
+    "o_the_shift_project": {
+      "date": "2026-12-04",
+      "source": {
+        "date": "2026-12-04",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Du gaz pour faire tourner l’IA : « L’industrie des data centers relance l’industrie des fossiles »",
+        "url": "https://reporterre.net/Du-gaz-pour-faire-tourner-l-IA-L-industrie-des-data-centers-relance-l-industrie-des",
+        "publisher": "Reporterre"
+      },
+      "project": "cartographies_B-thune"
+    },
+    "o_data_for_good": {
+      "date": "2026-07-29",
+      "source": {
+        "date": "2026-07-29",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Face aux risques d'incendie, trois associations s'opposent à un projet de data center",
+        "url": "https://next.ink/brief-article/face-aux-risques-dincendie-trois-associations-sopposent-a-un-projet-de-data-center/",
+        "publisher": "Next"
+      },
+      "project": "cartographies_les_pennes_mirabeau"
+    },
+    "o_aprob2v_association_de_protection_du_bosquel_et_des_villages_voisins": {
+      "date": "2026-06-19",
+      "source": {
+        "date": "2026-06-19",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Bosquel.xlsx, ressource 19 — Mediacités",
+        "url": "https://www.mediacites.fr/enquete/lille/2026/06/19/data-center-a-10-milliards-au-bosquel-pres-damiens-derriere-lannonce-spectaculaire-des-petits-arrangements-et-des-doutes/",
+        "publisher": "Mediacités"
+      },
+      "project": "cartographies_bosquel"
+    },
+    "o_patat_preservons_l_avenir_des_terres_amienoises_pour_tout_e_s": {
+      "date": "2026-11-04",
+      "source": {
+        "date": "2026-11-04",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+        "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+        "publisher": "Courrier picard"
+      },
+      "project": "cartographies_bosquel"
+    },
+    "o_stop_ia": {
+      "date": "2026-11-04",
+      "source": {
+        "date": "2026-11-04",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+        "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+        "publisher": "Courrier picard"
+      },
+      "project": "cartographies_bosquel"
+    },
+    "o_anti_tech_resistance": {
+      "date": "2026-11-04",
+      "source": {
+        "date": "2026-11-04",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "La première réunion de concertation sur le projet de supercalculateur du Bosquel a été bien animée !",
+        "url": "https://www.courrier-picard.fr/id757028/article/2026-11-04/la-premiere-reunion-de-concertation-sur-le-projet-de-supercalculateur-du-bosquel",
+        "publisher": "Courrier picard"
+      },
+      "project": "cartographies_bosquel"
+    },
+    "o_generation_ecologie_mobilisation_locale": {
+      "date": "2026-11-19",
+      "source": {
+        "date": "2026-11-19",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "L’Acte II de la concertation sur le data center du Bosquel s’est déroulé à Flers-sur-Noye",
+        "url": "https://www.courrier-picard.fr/id760662/article/2026-11-19/lacte-ii-de-la-concertation-sur-le-data-center-du-bosquel-sest-deroule-flers-sur",
+        "publisher": "Courrier picard"
+      },
+      "project": "cartographies_bosquel"
+    },
+    "o_le_nuage_etait_sous_nos_pieds": {
+      "date": "2025-11-07",
+      "source": {
+        "date": "2025-11-07",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Data center MRS6 à Bouc-Bel-Air : réponse à l'enquête publique",
+        "url": "https://lenuageetaitsousnospieds.org/articles/2025-11-07-data-center-mrs6-a-bouc-bel-air-reponse-a-lenquete-publique.html",
+        "publisher": "Le Nuage était sous nos pieds"
+      },
+      "project": "cartographies_bouc_bel_air"
+    },
+    "o_france_nature_environnement_bouches_du_rhone_fne_13": {
+      "date": "2025-06-04",
+      "source": {
+        "date": "2025-06-04",
+        "basis": "date renseignée dans la cartographie",
+        "title": "François Cavallo, comptages avifaune de la THT",
+        "url": "https://www.fne13.fr/tht-la-tierce-expertise-juge-pertinente-la-solution-du-collectif/",
+        "publisher": "FNE Bouches-du-Rhône"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_collectif_tht_13_30": {
+      "date": "2026-10-25",
+      "source": {
+        "date": "2026-10-25",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "L’enquête publique pour le projet de ligne à très haute tension va débuter : « un tsunami d’opposition »",
+        "url": "https://www.midilibre.fr/2026/10/25/lenquete-publique-pour-le-projet-de-ligne-a-tres-haute-tension-tht-a-travers-la-camargue-va-debuter-ils-vont-avoir-un-tsunami-dopposition-13617266.php",
+        "publisher": "Midi Libre"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_association_sauvegarde_terres_camargue_crau": {
+      "date": "2026-07-14",
+      "source": {
+        "date": "2026-07-14",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Action de l'ASTCC contre les pylônes",
+        "url": "https://www.objectifsud.fr/gard/arles/gard-arles-ligne-tht-les-anti-dressent-un-conteneur-de-12m-de-haut-route-des-saintes-maries-de-la-mer-166905.php",
+        "publisher": "Objectif Sud"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_asta": {
+      "date": "2026-10-23",
+      "source": {
+        "date": "2026-10-23",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Arrêté du 16 octobre 2026 approuvant le bilan de concertation préalable à la MECDU",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055009179",
+        "publisher": "Journal officiel / Légifrance"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_vigueirat_nature": {
+      "date": "2026-10-23",
+      "source": {
+        "date": "2026-10-23",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Arrêté du 16 octobre 2026 approuvant le bilan de concertation préalable à la MECDU",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055009179",
+        "publisher": "Journal officiel / Légifrance"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_agir_pour_la_crau": {
+      "date": "2026-10-23",
+      "source": {
+        "date": "2026-10-23",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Arrêté du 16 octobre 2026 approuvant le bilan de concertation préalable à la MECDU",
+        "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055009179",
+        "publisher": "Journal officiel / Légifrance"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_nacicca": {
+      "date": "2025-11-14",
+      "source": {
+        "date": "2025-11-14",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Grand comptage des oiseaux menacés par la ligne THT – Acte 3",
+        "url": "https://nacicca.org/2025/11/14/grand-comptage-des-oiseaux-menaces-par-la-ligne-tht-acte-3/",
+        "publisher": "NACICCA"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_copa_13": {
+      "date": "2026-11-06",
+      "source": {
+        "date": "2026-11-06",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Les agriculteurs camarguais rejettent l’accord national sur les THT",
+        "url": "https://www.lafranceagricole.fr/foncier/amp/article/905725/les-agriculteurs-camarguais-rejettent-l-accord-national-sur-les-lignes-tht",
+        "publisher": "La France agricole"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_copa_30": {
+      "date": "2026-11-06",
+      "source": {
+        "date": "2026-11-06",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Les agriculteurs camarguais rejettent l’accord national sur les THT",
+        "url": "https://www.lafranceagricole.fr/foncier/amp/article/905725/les-agriculteurs-camarguais-rejettent-l-accord-national-sur-les-lignes-tht",
+        "publisher": "La France agricole"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_aoc_costieres_de_nimes": {
+      "date": "2026-03-05",
+      "source": {
+        "date": "2026-03-05",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Ligne THT : le président des Costières de Nîmes reçu à l'Élysée",
+        "url": "https://www.midilibre.fr/2026/03/05/ligne-tht-entre-jonquieres-saint-vincent-et-fos-le-president-des-costieres-de-nimes-recu-a-lelysee-13255142.php",
+        "publisher": "Midi Libre"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_fdsea_jeunes_agriculteurs_13_et_30": {
+      "date": "2026-02-04",
+      "source": {
+        "date": "2026-02-04",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Tribune : La Camargue, la Crau et la Terre d'Argence seront sacrifiées",
+        "url": "https://www.lemonde.fr/idees/article/2026/02/04/la-camargue-la-crau-et-la-terre-d-argence-seront-sacrifiees-sur-l-autel-de-la-reindustrialisation-et-du-developpement-de-l-intelligence-artificielle_6665406_3232.html",
+        "publisher": "Le Monde"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_chambres_d_agriculture_13_et_30": {
+      "date": "2026-02-04",
+      "source": {
+        "date": "2026-02-04",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Tribune : La Camargue, la Crau et la Terre d'Argence seront sacrifiées",
+        "url": "https://www.lemonde.fr/idees/article/2026/02/04/la-camargue-la-crau-et-la-terre-d-argence-seront-sacrifiees-sur-l-autel-de-la-reindustrialisation-et-du-developpement-de-l-intelligence-artificielle_6665406_3232.html",
+        "publisher": "Le Monde"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_lpo": {
+      "date": "2026-05-29",
+      "source": {
+        "date": "2026-05-29",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Camargue : appel à l'État contre la ligne THT",
+        "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+        "publisher": "Réseau des Grands Sites de France"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_wwf_france": {
+      "date": "2026-05-29",
+      "source": {
+        "date": "2026-05-29",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Camargue : appel à l'État contre la ligne THT",
+        "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+        "publisher": "Réseau des Grands Sites de France"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_snpn": {
+      "date": "2026-02-01",
+      "source": {
+        "date": "2026-02-01",
+        "basis": "date renseignée dans la cartographie",
+        "title": "SNPN mobilisée contre le projet de ligne THT aérienne",
+        "url": "https://www.snpn.com/ligne-tres-haute-tension-en-camargue-la-snpn-mobilisee-pour-le-vivant/",
+        "publisher": "Société nationale de protection de la nature"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_reseau_des_grands_sites_de_france": {
+      "date": "2026-05-29",
+      "source": {
+        "date": "2026-05-29",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Camargue : appel à l'État contre la ligne THT",
+        "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+        "publisher": "Réseau des Grands Sites de France"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_ramsar_france_reserves_naturelles_de_france_fiche_commune": {
+      "date": "2026-05-29",
+      "source": {
+        "date": "2026-05-29",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Camargue : appel à l'État contre la ligne THT",
+        "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+        "publisher": "Réseau des Grands Sites de France"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_pnr_de_camargue": {
+      "date": "2026-09-26",
+      "source": {
+        "date": "2026-09-26",
+        "basis": "date renseignée dans la cartographie",
+        "title": "La présidente du Parc de Camargue contre la THT",
+        "url": "https://www.laprovence.com/article/ecoplanete/73628768081963/la-presidente-du-parc-de-camargue-rappelle-le-role-de-l-instance-dans-le-combat-contre-la-tht?id=73628768081963",
+        "publisher": "La Provence"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_mab_france": {
+      "date": "2026-05-29",
+      "source": {
+        "date": "2026-05-29",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Camargue : appel à l'État contre la ligne THT",
+        "url": "https://www.grandsitedefrance.com/actus/799-camargue-appel-a-l-etat",
+        "publisher": "Réseau des Grands Sites de France"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_la_camargue_a_l_unesco": {
+      "date": "2026-10-02",
+      "source": {
+        "date": "2026-10-02",
+        "basis": "date renseignée dans la cartographie",
+        "title": "La Camargue à l'Unesco : soutien régional et inquiétudes THT",
+        "url": "https://www.objectifsud.fr/actualites/camargue-loccitanie-soutient-le-projet-unesco-mais-la-ligne-tht-inquiete-170059.php",
+        "publisher": "Objectif Sud"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_ville_d_arles_conseil_municipal": {
+      "date": "2026-09-24",
+      "source": {
+        "date": "2026-09-24",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Arles : avis défavorable à la dérogation littorale de la THT",
+        "url": "https://www.laprovence.com/article/politique/70357493206376/derogation-a-la-loi-littoral-pour-installer-la-ligne-tht-la-municipalite-d-arles-emet-un-avis-defavorable?id=70357493206376",
+        "publisher": "La Provence"
+      },
+      "project": "cartographies_Fos"
+    },
+    "o_stop_tht_40": {
+      "date": "2025-10-23",
+      "source": {
+        "date": "2025-10-23",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Une catastrophe environnementale : conflit autour de la ligne THT",
+        "url": "https://vert.eco/energie/une-catastrophe-environnementale-dans-les-landes-le-projet-franco-espagnol-de-ligne-a-tres-haute-tension-met-le-feu-aux-poudres/",
+        "publisher": "Vert"
+      },
+      "project": "cartographies_Gascogne"
+    },
+    "o_landes_atlantique_environnement_lae": {
+      "date": "2024-01-23",
+      "source": {
+        "date": "2024-01-23",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Projet RTE dans les Landes : deux associations saisissent le Conseil d’État",
+        "url": "https://www.sudouest.fr/environnement/projet-rte-dans-les-landes-deux-associations-saisissent-le-conseil-d-etat-18280164.php",
+        "publisher": "Sud Ouest"
+      },
+      "project": "cartographies_Gascogne"
+    },
+    "o_sepanso_40": {
+      "date": "2024-01-23",
+      "source": {
+        "date": "2024-01-23",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Projet RTE dans les Landes : deux associations saisissent le Conseil d’État",
+        "url": "https://www.sudouest.fr/environnement/projet-rte-dans-les-landes-deux-associations-saisissent-le-conseil-d-etat-18280164.php",
+        "publisher": "Sud Ouest"
+      },
+      "project": "cartographies_Gascogne"
+    },
+    "o_sea_shepherd_france": {
+      "date": "2025-04-27",
+      "source": {
+        "date": "2025-04-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Paul Watson dans les Landes avec les opposants à la ligne THT",
+        "url": "https://www.sudouest.fr/environnement/si-l-ocean-meurt-nous-mourrons-avec-lui-paul-watson-dans-les-landes-avec-les-opposants-a-la-ligne-tht-24203322.php",
+        "publisher": "Sud Ouest"
+      },
+      "project": "cartographies_Gascogne"
+    },
+    "o_cgt_position_rapportee": {
+      "date": "2026-06-10",
+      "source": {
+        "date": "2026-06-10",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Interconnexion Golfe de Gascogne : Van Laar répond aux accusations de la CGT",
+        "url": "https://www.meretmarine.com/fr/marine-marchande/interconnexion-golfe-de-gascogne-van-laar-repond-aux-accusations-de-la-cgt",
+        "publisher": "Mer et Marine"
+      },
+      "project": "cartographies_Gascogne"
+    },
+    "o_conseil_national_de_la_protection_de_la_nature_cnpn": {
+      "date": "2022-08-22",
+      "source": {
+        "date": "2022-08-22",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Avis du CNPN du 22 août 2022",
+        "url": "https://www.avis-biodiversite.developpement-durable.gouv.fr/IMG/pdf/2022-06-13f-00724_interco_elect_fr_espagne_golfe_de_gascogne_33_avis_du_08_22.pdf",
+        "publisher": "Conseil national de la protection de la nature"
+      },
+      "project": "cartographies_Gascogne"
+    },
+    "o_landes_aquitaine_environnement": {
+      "date": "2024-01-23",
+      "source": {
+        "date": "2024-01-23",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Projet RTE dans les Landes : deux associations saisissent le Conseil d’État",
+        "url": "https://www.sudouest.fr/environnement/projet-rte-dans-les-landes-deux-associations-saisissent-le-conseil-d-etat-18280164.php",
+        "publisher": "Sud Ouest"
+      },
+      "project": "cartographies_Gascogne"
+    },
+    "o_commune_de_capbreton": {
+      "date": "2024-07-11",
+      "source": {
+        "date": "2024-07-11",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Jugement du 11 juillet 2024, n° 2400534",
+        "url": "https://justice.pappers.fr/decision/002fd64c15258f522f23c33cf25bae8f3c399d95",
+        "publisher": "Tribunal administratif de Bordeaux (Pappers Justice)"
+      },
+      "project": "cartographies_Gascogne"
+    },
+    "o_ciq_des_pallieres": {
+      "date": "2026-04-18",
+      "source": {
+        "date": "2026-04-18",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Un recours contre le projet de data center aux Pennes-Mirabeau fragilise les plans du maire",
+        "url": "https://marsactu.fr/un-recours-contre-le-projet-de-data-center-aux-pennes-mirabeau-fragilise-les-plans-du-maire/",
+        "publisher": "Marsactu"
+      },
+      "project": "cartographies_les_pennes_mirabeau"
+    },
+    "o_ciq_sybilles_amphoux": {
+      "date": "2026-07-29",
+      "source": {
+        "date": "2026-07-29",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Face aux risques d'incendie, trois associations s'opposent à un projet de data center",
+        "url": "https://next.ink/brief-article/face-aux-risques-dincendie-trois-associations-sopposent-a-un-projet-de-data-center/",
+        "publisher": "Next"
+      },
+      "project": "cartographies_les_pennes_mirabeau"
+    },
+    "o_mnle_reseau_humanite_et_nature": {
+      "date": "2026-07-29",
+      "source": {
+        "date": "2026-07-29",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Face aux risques d'incendie, trois associations s'opposent à un projet de data center",
+        "url": "https://next.ink/brief-article/face-aux-risques-dincendie-trois-associations-sopposent-a-un-projet-de-data-center/",
+        "publisher": "Next"
+      },
+      "project": "cartographies_les_pennes_mirabeau"
+    },
+    "o_commune_de_saint_victoret": {
+      "date": "2026-04-16",
+      "source": {
+        "date": "2026-04-16",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Change of mayor prompts appeal against data center planned in Provence, France",
+        "url": "https://www.datacenterdynamics.com/en/news/change-of-mayor-prompts-appeal-against-data-center-planned-in-provence-france/",
+        "publisher": "Data Center Dynamics"
+      },
+      "project": "cartographies_les_pennes_mirabeau"
+    },
+    "o_ia_pas_moyen": {
+      "date": "2026-06-19",
+      "source": {
+        "date": "2026-06-19",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Organisations mobilisées contre le data center",
+        "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+        "publisher": "Alterpresse 68"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_alsace_nature": {
+      "date": "2026-06-03",
+      "source": {
+        "date": "2026-06-03",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Prise de position concernant le projet de construction du méga-centre de données Microsoft à Petit-Landau / Hombourg",
+        "url": "https://www.nabu-freiburg.de/app/download/8616391063/Stellungnahme_Bilingue_NABU_Freiburg_Mit_Logo-Kopie.pdf?t=1783503614",
+        "publisher": "NABU Freiburg e.V."
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_confederation_paysanne_d_alsace": {
+      "date": "2026-06-19",
+      "source": {
+        "date": "2026-06-19",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Organisations mobilisées contre le data center",
+        "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+        "publisher": "Alterpresse 68"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_conseil_municipal_de_bantzenheim": {
+      "date": "2026-07-03",
+      "source": {
+        "date": "2026-07-03",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Implantation d'un centre de données : l'enquête publique est finie, le débat reste ouvert",
+        "url": "https://www.dna.fr/economie/2026/07/03/implantation-d-un-centre-de-donnees-l-enquete-publique-est-finie-le-debat-reste-ouvert",
+        "publisher": "DNA"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_stop_fessenheim": {
+      "date": "2026-06-19",
+      "source": {
+        "date": "2026-06-19",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Organisations mobilisées contre le data center",
+        "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+        "publisher": "Alterpresse 68"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_attac_68": {
+      "date": "2026-06-22",
+      "source": {
+        "date": "2026-06-22",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "90 manifestants, Michel de Dietwiller",
+        "url": "https://www.dna.fr/economie/2026/06/22/90-personnes-mobilisees-contre-le-projet-de-centre-de-donnees",
+        "publisher": "DNA"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_extinction_rebellion_alsace": {
+      "date": "2026-06-19",
+      "source": {
+        "date": "2026-06-19",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Organisations mobilisées contre le data center",
+        "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+        "publisher": "Alterpresse 68"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_les_soulevements_de_la_terre": {
+      "date": "2026-06-19",
+      "source": {
+        "date": "2026-06-19",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Organisations mobilisées contre le data center",
+        "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+        "publisher": "Alterpresse 68"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_eau_en_danger": {
+      "date": "2026-06-19",
+      "source": {
+        "date": "2026-06-19",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Organisations mobilisées contre le data center",
+        "url": "https://www.alterpresse68.info/2026/06/19/data-center-microsoft-de-petit-landau-le-collectif-ia-pas-moyen-se-rassemblera-le-22-juin-devant-le-conseil-dagglomeration-de-mulhouse/",
+        "publisher": "Alterpresse 68"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_climat_3f": {
+      "date": "2026-06-22",
+      "source": {
+        "date": "2026-06-22",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "90 manifestants, Michel de Dietwiller",
+        "url": "https://www.dna.fr/economie/2026/06/22/90-personnes-mobilisees-contre-le-projet-de-centre-de-donnees",
+        "publisher": "DNA"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_groupe_mulhouse_en_commun_m2a": {
+      "date": "2026-10-14",
+      "source": {
+        "date": "2026-10-14",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Conseil M2A 12 octobre, votes et critiques",
+        "url": "https://www.alterpresse68.info/2026/10/14/data-center-de-petit-landau-mulhouse-agglo-declare-le-projet-dinteret-general-les-opposants-ne-desarment-pas/",
+        "publisher": "Alterpresse 68"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_groupe_nous_sommes_mulhouse_m2a": {
+      "date": "2026-10-14",
+      "source": {
+        "date": "2026-10-14",
+        "basis": "date explicite dans l’URL de la source",
+        "title": "Conseil M2A 12 octobre, votes et critiques",
+        "url": "https://www.alterpresse68.info/2026/10/14/data-center-de-petit-landau-mulhouse-agglo-declare-le-projet-dinteret-general-les-opposants-ne-desarment-pas/",
+        "publisher": "Alterpresse 68"
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_nabu_freiburg_e_v": {
+      "date": "2026-06-03",
+      "source": {
+        "date": "2026-06-03",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Prise de position concernant le projet de construction du méga-centre de données Microsoft à Petit-Landau / Hombourg",
+        "url": "https://www.nabu-freiburg.de/app/download/8616391063/Stellungnahme_Bilingue_NABU_Freiburg_Mit_Logo-Kopie.pdf?t=1783503614",
+        "publisher": "NABU Freiburg e.V."
+      },
+      "project": "cartographies_petit-landau"
+    },
+    "o_les_ecologistes_hauts_de_france_delegation_regionale": {
+      "date": "2026-11-06",
+      "source": {
+        "date": "2026-11-06",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Mobilisation contre les datacenters du week-end du 7-8 novembre",
+        "url": "https://lesecologisteshdf.fr/2026/11/06/mobilisation-contre-les-datacenters-du-week-end-du-7-8-novembre/",
+        "publisher": "Les Écologistes Hauts-de-France — Katy Vuylsteker"
+      },
+      "project": "cartographies_poulainville"
+    },
+    "o_collectif_vivantes": {
+      "date": "2025-02-07",
+      "source": {
+        "date": "2025-02-07",
+        "basis": "date renseignée dans la cartographie",
+        "title": "La société Eclairion va investir 600 millions d'euros à Bessé-sur-Braye, 80 emplois prévus sur l'ancien site Arjowiggins",
+        "url": "https://www.ici.fr/infos/economie-social/la-societe-eclairion-va-investir-600-millions-d-euros-a-besse-sur-braye-80-emplois-prevus-sur-l-ancien-site-arjowiggins-2517203",
+        "publisher": "ici Sarthe"
+      },
+      "project": "cartographies_besse"
+    },
+    "o_france_nature_environnement_sarthe": {
+      "date": "2026-09-18",
+      "source": {
+        "date": "2026-09-18",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+        "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+        "publisher": "Sweet FM"
+      },
+      "project": "cartographies_besse"
+    },
+    "o_france_nature_environnement": {
+      "date": "2026-09-18",
+      "source": {
+        "date": "2026-09-18",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+        "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+        "publisher": "Sweet FM"
+      },
+      "project": "cartographies_besse"
+    },
+    "o_attac_national": {
+      "date": "2026-09-18",
+      "source": {
+        "date": "2026-09-18",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Bessé-sur-Braye : le supercalculateur IA contesté pour son impact environnemental",
+        "url": "https://www.sweetfm.fr/besse-sur-braye-le-supercalculateur-ia-conteste-pour-son-impact-environnemental",
+        "publisher": "Sweet FM"
+      },
+      "project": "cartographies_besse"
+    },
+    "o_attac_72": {
+      "date": "2026-10-02",
+      "source": {
+        "date": "2026-10-02",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Tribunal administratif d'Orléans, 2 octobre 2026, 2605354",
+        "url": "https://justice.pappers.fr/decision/58459d44bf939cbff6b17d278a1016f9872536fb",
+        "publisher": "Tribunal administratif d’Orléans / Pappers"
+      },
+      "project": "cartographies_besse"
+    },
+    "o_uplift": {
+      "date": "2022-11-10",
+      "source": {
+        "date": "2021-09-28",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Don't let Big Tech steal our light — campagne data centres",
+        "url": "https://www.uplift.ie/dont-let-big-tech-steal-your-light/",
+        "publisher": "Uplift"
+      },
+      "project": "cartographies_celtic"
+    },
+    "o_don_t_let_big_tech_steal_our_light": {
+      "date": "2022-11-10",
+      "source": {
+        "date": "2021-09-28",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Don't let Big Tech steal our light — campagne data centres",
+        "url": "https://www.uplift.ie/dont-let-big-tech-steal-your-light/",
+        "publisher": "Uplift"
+      },
+      "project": "cartographies_celtic"
+    },
+    "o_fne_77": {
+      "date": "2026-11-27",
+      "source": {
+        "date": "2026-11-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Datacenter de Fouju – Réponse à Campus IA",
+        "url": "https://fne77.fr/wp-content/uploads/2026/11/droit-de-reponse-Rep-DC-Fouju-112026.pdf",
+        "publisher": "FNE Seine-et-Marne"
+      },
+      "project": "cartographies_Fouju"
+    },
+    "o_confederation_paysanne_77": {
+      "date": "2026-11-02",
+      "source": {
+        "date": "2026-11-02",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Tout le monde déteste les data centers (et l’IA)",
+        "url": "https://www.terrestres.org/2026/11/02/tout-le-monde-deteste-les-data-centers-et-lia/",
+        "publisher": "Terrestres"
+      },
+      "project": "cartographies_Fouju"
+    },
+    "o_stop_campus_ia": {
+      "date": "2026-11-02",
+      "source": {
+        "date": "2026-11-02",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Tout le monde déteste les data centers (et l’IA)",
+        "url": "https://www.terrestres.org/2026/11/02/tout-le-monde-deteste-les-data-centers-et-lia/",
+        "publisher": "Terrestres"
+      },
+      "project": "cartographies_Fouju"
+    },
+    "o_stop_tht_76_80": {
+      "date": "2026-06-10",
+      "source": {
+        "date": "2026-06-10",
+        "basis": "date renseignée dans la cartographie",
+        "title": "« Détruire 10 hectares de forêt est une hérésie » : les oppositions au projet THT",
+        "url": "https://www.leparisien.fr/seine-maritime-76/detruire-10-hectares-de-foret-est-une-heresie-la-future-ligne-a-tres-haute-tension-entre-la-normandie-et-amiens-rencontre-de-la-resistance-10-06-2026-H65DWGLB3RHADNB3PCSDI3VKDA.php",
+        "publisher": "Le Parisien"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_gnsa_reseau_de_defense_des_arbres": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_aves_france_agir_pour_le_vivant_et_les_especes_sauvages": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_belle_normandie_environnement": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_les_amis_de_la_terre_normandie": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_association_nationale_pour_la_biodiversite_anb": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_association_pour_la_protection_de_l_environnement_de_criel_et_du_pays_d_yeres_apecpy": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_sans_offshore_a_l_horizon": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_association_de_sauvegarde_du_patrimoine_inchevillois_aspi": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_association_sauvegarde_des_cotes_d_opale_picarde_et_d_albatre_scopa": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_urgences_patrimoine": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_commune_de_millebosc": {
+      "date": "2026-08-27",
+      "source": {
+        "date": "2026-08-27",
+        "basis": "date renseignée dans la cartographie",
+        "title": "Ordonnance du 27 août 2026, n° 2604120",
+        "url": "https://justice.pappers.fr/decision/5d454dc3c322b17f5dc9830fa6f0b8685eb52d11",
+        "publisher": "Tribunal administratif d’Amiens (reproduction Pappers Justice)"
+      },
+      "project": "Cartographies_Amiens"
+    },
+    "o_les_amis_de_la_terre_france": {
+      "date": "2026-09-25",
+      "source": {
+        "date": "2026-09-25",
+        "basis": "date renseignée dans la cartographie",
+        "title": "La fronde anti-data centers s’organise en France pour peser dans le débat public",
+        "url": "https://www.lalettre.fr/fr/politique_lobbying/2026/09/25/la-fronde-anti-data-centers-s-organise-en-france-pour-peser-dans-le-debat-public,110883783-art",
+        "publisher": "La Lettre"
+      },
+      "project": "cartographies_dunkerque_loon_plage"
+    },
+    "o_stop_dirty_data_centres": {
+      "date": "2026-11-07",
+      "source": {
+        "date": "2026-11-07",
+        "basis": "date explicite citée dans le titre",
+        "title": "Journées européennes d’action des 6 et 7 novembre 2026",
+        "url": "https://stopdirtydatacentres.eu/",
+        "publisher": "Stop Dirty Data Centres"
+      },
+      "project": "cartographies_dunkerque_loon_plage"
+    }
+  }
+}

@@ -1,9 +1,32 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
 const base=path.resolve(__dirname,'..');
 const Force=require('../assets/js/physics.js'),data=require('../data/meta.json');
+const Chronology=require('../assets/js/chronology.js'),timelineData=require('../data/timeline.json');
 const g=Force.makeGraph(data);assert.equal(g.nodes.length,132);assert.equal(g.edges.length,188);
 assert.equal(g.edges.filter(e=>e.analytic).length,2);
 assert.equal(g.edges.filter(e=>e.kind==='relation').length,44);
+const chronology=Chronology.build(data,g,timelineData);
+assert.equal(Object.values(timelineData.projects).filter(Boolean).length,18);
+assert.equal(Object.keys(timelineData.organizations).length,86);
+assert.equal(Object.values(timelineData.edges).filter(Boolean).length,139);
+assert.equal(chronology.steps[0],'2022-08-22');
+assert(chronology.steps.length>0);
+let prior=chronology.snapshot('0000-00-00');
+for(const date of chronology.steps){
+  const next=chronology.snapshot(date);
+  assert([...prior.nodes].every(n=>next.nodes.has(n)),'node monotonic '+date);
+  assert([...prior.edges].every(e=>next.edges.has(e)),'edge monotonic '+date);
+  for(const e of g.edges.filter(e=>next.edges.has(e.id))){
+    assert(next.nodes.has(e.source)&&next.nodes.has(e.target),'endpoints visible');
+    assert(chronology.edgeRef(e).date<=date,'no future edge');
+  }
+  prior=next;
+}
+assert.equal(prior.nodes.size,105); // 1 + 18 + 86
+assert(!prior.nodes.has('cartographies_Bordeaux'));
+assert.equal(chronology.snapshot(null).nodes.size,132);
+assert.equal(chronology.snapshot(null).edges.size,188);
+console.log('Chronology:',chronology.steps.length,'steps, final dated:',prior.nodes.size,'nodes,',prior.edges.size,'links');
 const simulation=new Force.Simulation(g);
 for(const mode of ['network','orbit','clusters']){
   simulation.setMode(mode);simulation.tick(300);
@@ -23,7 +46,7 @@ const families=['all','Ingénierie','Data centers'].map(f=>{let e=new Element(f)
 const layouts=['network','orbit','clusters'].map(f=>{let e=new Element(f);e.dataset.layout=f;return e});
 let frame;
 const doc={getElementById:get,querySelectorAll:s=>s==='[data-family]'?families:layouts,activeElement:new Element('body'),events:{},addEventListener(k,f){this.events[k]=f}};
-const context={window:{RTE_META:data,RTEForce:Force},document:doc,console,URL,matchMedia:()=>({matches:false}),devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame:f=>{frame=f}};
+const context={window:{RTE_META:data,RTEForce:Force,RTEChronology:Chronology,RTE_TIMELINE:timelineData},document:doc,console,URL,matchMedia:()=>({matches:false}),devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame:f=>{frame=f}};
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(base,'assets/js/app.js'),'utf8'),context);
 assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
 assert(get('details').innerHTML.includes('Convergences documentées'));
@@ -41,3 +64,20 @@ get('clear-focus').onclick();get('open-method').onclick();assert(get('modal-cont
 get('close-modal').onclick();get('open-catalog').onclick();assert(get('catalog-list').innerHTML.includes('RTE'));
 get('close-modal').onclick();get('motion').onclick();for(const l of layouts){l.onclick();frame(2000)}
 console.log('Smoke tests OK (simulation et DOM simulé ; rendu Canvas si module disponible).');
+
+get('timeline-toggle').onclick();
+assert.equal(get('timeline-date').textContent,'22.08.2022');
+assert(get('visible-count').textContent.startsWith('1 dossiers'));
+assert.equal(get('timeline-panel').hidden,false);
+get('timeline-next').onclick();assert.notEqual(get('timeline-date').textContent,'22.08.2022');
+get('timeline-prev').onclick();assert.equal(get('timeline-date').textContent,'22.08.2022');
+get('timeline-play').onclick();frame(4000);frame(5300);
+assert.notEqual(get('timeline-date').textContent,'22.08.2022');
+get('timeline-play').onclick();
+get('timeline-range').oninput({target:{value:String(chronology.steps.length-1)}});
+assert(get('visible-count').textContent.startsWith('18 dossiers · 86 organisations'));
+get('timeline-full').onclick();assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
+assert(get('timeline-date').textContent.includes('hors chronologie'));
+get('timeline-close').onclick();assert.equal(get('timeline-panel').hidden,true);
+assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
+console.log('Chronology UI tests passed.');

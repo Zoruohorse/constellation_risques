@@ -51,3 +51,14 @@ python3 -c 'import json; d=json.load(open("data/meta.json")); open("data/meta.js
 ```
 
 Tests de stabilité et interactions simulées : `node scripts/smoke.cjs`. Un module Canvas local est facultatif pour générer un aperçu si disponible. Les tests ne nécessitent aucune dépendance au runtime de la cartographie.
+
+## Chronologie documentaire
+
+Le bouton **Chronologie** (en haut du graphe) permet une lecture cumulative et animée. Lecture/pause, curseur, étapes précédente/suivante et vitesses 0,5× à 4×. Les nouveaux points sont brièvement entourés d'une impulsion lumineuse. Les modes Réseau / Orbites / Dossiers et les filtres restent disponibles. Un cran correspond à un repère daté où le réseau s'enrichit, et non à une durée constante.
+
+- Dates : première référence spécifique au projet retenue dans les cartographies sources, indépendamment de la date de mise à jour du dépôt. Pour une position ou un lien, première preuve datable parmi ses références propres (champ date renseigné, date explicite dans une URL éditoriale ou date exacte citée dans le titre).
+- Un projet n'apparaît qu'à partir de son repère. Une organisation apparaît après la première position/mention datable sur un projet visible. Une relation n'apparaît que si sa propre preuve est datée et ses deux extrémités visibles. La chronologie est cumulative : elle n'établit pas le maintien effectif d'une position dans le temps.
+- **71 repères**, du 22/08/2022 au 04/12/2026 ; 18 dossiers datés sur 19, 86 fiches d'organisations/collectifs sur 112, 139 arêtes datables sur 188. Bordeaux/BXIA ne dispose pas d'une référence datée exploitable dans ce corpus. Les 26 fiches restantes et 49 liens ne reçoivent pas de date artificielle. Le bouton **Corpus complet** les réintègre hors chronologie. La lecture automatique s'arrête au dernier repère daté.
+- Les fiches donnent la référence et sa méthode de datation. Une première trace dans ce corpus n'est ni la création de l'organisation, ni la date historique de lancement du projet, ni celle du début réel de la contestation. Les sources distantes n'ont pas été relues indépendamment lors de cette extension.
+
+Les fichiers `data/timeline.json` et `data/timeline.js` contiennent les références temporelles (sans modifier les positions ni les relations de `data/meta.json`). `assets/js/chronology.js` construit les états cumulés. `scripts/build-timeline.py` reproduit le calcul à partir du fichier de consolidation brut des 19 cartographies exploitées (ce fichier source n'est pas incorporé à ce dépôt). Lancer `node scripts/smoke.cjs` pour vérifier la monotonie de la chronologie, les extrémités des arêtes, le défilement, le retour au corpus complet et les interactions préexistantes.
