@@ -62,3 +62,20 @@ Le bouton **Chronologie** (en haut du graphe) permet une lecture cumulative et a
 - Les fiches donnent la référence et sa méthode de datation. Une première trace dans ce corpus n'est ni la création de l'organisation, ni la date historique de lancement du projet, ni celle du début réel de la contestation. Les sources distantes n'ont pas été relues indépendamment lors de cette extension.
 
 Les fichiers `data/timeline.json` et `data/timeline.js` contiennent les références temporelles (sans modifier les positions ni les relations de `data/meta.json`). `assets/js/chronology.js` construit les états cumulés. `scripts/build-timeline.py` reproduit le calcul à partir du fichier de consolidation brut des 19 cartographies exploitées (ce fichier source n'est pas incorporé à ce dépôt). Lancer `node scripts/smoke.cjs` pour vérifier la monotonie de la chronologie, les extrémités des arêtes, le défilement, le retour au corpus complet et les interactions préexistantes.
+
+## Revendications : lecture des motifs
+
+La disposition **Revendications** donne accès à une couche d'analyse complémentaire, au niveau des dossiers : RTE au centre, projets en disques, 12 thèmes en losanges. Les arêtes colorées matérialisent un motif explicitement rapporté dans une fiche source, et non une relation inter-associative. Les dossiers et thèmes peuvent être filtrés, les arêtes ouvrent les formulations et les références sources. La matrice interactive compare les dossiers par thème ; chaque cellule colorée est consultable.
+
+- 101 formulations retenues dans 15 dossiers, 67 couples dossier–thème, 160 URLs distinctes. Les formulations peuvent partager une source ou un motif : leur nombre n'est ni un nombre de mobilisations ni un indicateur d'intensité.
+- 9 axes initiaux, complétés par climat/émissions, nuisances/santé/risques perçus, utilité/sobriété. Une formulation peut relever de plusieurs axes.
+- Les critiques, demandes d'information et réserves ne sont pas assimilées à un rejet du projet. Les préoccupations rapportées ne prouvent pas la matérialité des impacts évoqués.
+- Quatre dossiers restent non qualifiés sur cette lecture : Bordeaux (absence d'URL probante), Montereau, Escaudain, Dunkerque/Loon-Plage (motifs locaux insuffisamment spécifiques dans le corpus retenu). Il ne s'agit pas de conclure à l'absence de contestation.
+- Chronologie : les formulations sont visibles dès le premier repère existant égal ou postérieur à la date complète la plus ancienne renseignée dans leurs sources associées, sous réserve que leur dossier soit visible ; 46 formulations datables, 55 non datées. Les références postérieures et non datées ne s'affichent pas dans un état historique. « Corpus complet » permet de revenir à l'ensemble des formulations. Ces repères ne datent pas la naissance réelle des revendications.
+- Pas de rapprochement automatique entre organisations, pas de qualification individuelle. Les sources sont celles des cartographies initiales, dont les arbres Git ont été vérifiés à l'identique du corpus consolidé ; les publications d'origine n'ont pas fait l'objet d'une nouvelle vérification indépendante.
+
+### Maintenance des motifs
+
+- `scripts/argument-selection.tsv` : sélection relue, identifiant exact de la fiche du dépôt d'origine, thèmes, qualification et reformulation.
+- `scripts/build-arguments.py` : vérifie la présence de la fiche, le rattachement au dossier et l'existence de preuves URL (hors URLs à vérifier), puis génère `data/arguments.json` et `data/arguments.js`. Usage : `python3 scripts/build-arguments.py /path/to/corpus_meta.json`.
+- Les données et la chronologie d'acteurs existantes ne sont pas modifiées. Lancer `node scripts/smoke.cjs` après mise à jour pour vérifier les dispositions, filtres, fiches, matrice et chronologie.

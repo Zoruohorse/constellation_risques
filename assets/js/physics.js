@@ -27,6 +27,14 @@
     const families=['Ingénierie','Data centers'];
     const map=new Map([['RTE',{x:0,y:0}]]);
     const n=ps.length;
+    if(mode==='themes'){
+      const sorted=ps.slice().sort((a,b)=>a.family.localeCompare(b.family)||a.label.localeCompare(b.label,'fr'));
+      sorted.forEach((p,i)=>map.set(p.id,polar(n===1?145:Math.max(145,n*12),-Math.PI/2+TAU*i/Math.max(1,n))));
+      const ts=activeNodes.filter(n=>n.type==='theme').sort((a,b)=>a.order-b.order);
+      const outer=Math.max(300,n*12+140);
+      ts.forEach((t,i)=>map.set(t.id,polar(outer,-Math.PI/2+TAU*(i+.35)/Math.max(1,ts.length))));
+      return map;
+    }
     for(const [fi,f] of families.entries()){
       const list=ps.filter(p=>p.family===f), other=ps.length-list.length;
       const start=other? (fi===0?Math.PI/2:-Math.PI/2): -Math.PI/2;
@@ -90,9 +98,9 @@
         const forceScale=.36+.64*a;
         for(let i=0;i<ns.length;i++){
           const n=ns[i];n.ax=0;n.ay=0;
-          const goal=this.target.get(n.id)||{x:0,y:0},k=n.type==='project'?(mode==='network'?.025:.075):(mode==='network'?.012:mode==='clusters'?.047:.065);
+          const goal=this.target.get(n.id)||{x:0,y:0},k=mode==='themes'?.15:n.type==='project'?(mode==='network'?.025:.075):(mode==='network'?.012:mode==='clusters'?.047:.065);
           // Respiration légère des attracteurs, indépendante des relations.
-          const phase=this.phase, amp=phase==null||n.type==='rte'?0:n.type==='project'?7:12;
+          const phase=this.phase, amp=phase==null||n.type==='rte'?0:mode==='themes'?4:n.type==='project'?7:12;
           const offset=n._phase??(n._phase=angle(n.id));
           const gx=goal.x+amp*Math.sin((phase||0)+offset),gy=goal.y+amp*Math.cos((phase||0)*.79+offset);
           n.ax+=(gx-n.x)*k*forceScale;n.ay+=(gy-n.y)*k*forceScale;
@@ -107,8 +115,8 @@
         }
         for(const e of this.edges){
           const u=e.a,v=e.b,dx=v.x-u.x,dy=v.y-u.y,d=Math.max(.1,Math.hypot(dx,dy));
-          const desired=e.kind==='rte'?(mode==='clusters'?365:mode==='orbit'?275:240):e.kind==='relation'?120:mode==='orbit'?143:95;
-          const stiffness=e.kind==='rte'?(e.analytic?.010:.026):e.kind==='relation'?(mode==='network'?.018:.007):.038;
+          const desired=e.kind==='theme'?230:e.kind==='rte'?(mode==='clusters'?365:mode==='orbit'?275:240):e.kind==='relation'?120:mode==='orbit'?143:95;
+          const stiffness=e.kind==='theme'?.008:mode==='themes'?.008:e.kind==='rte'?(e.analytic?.010:.026):e.kind==='relation'?(mode==='network'?.018:.007):.038;
           const f=(d-desired)*stiffness*forceScale;const fx=dx/d*f,fy=dy/d*f;
           u.ax+=fx;u.ay+=fy;v.ax-=fx;v.ay-=fy;
         }

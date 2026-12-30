@@ -6,6 +6,11 @@ const g=Force.makeGraph(data);assert.equal(g.nodes.length,132);assert.equal(g.ed
 assert.equal(g.edges.filter(e=>e.analytic).length,2);
 assert.equal(g.edges.filter(e=>e.kind==='relation').length,44);
 const chronology=Chronology.build(data,g,timelineData);
+const argumentsData=require('../data/arguments.json');
+assert.equal(argumentsData.taxonomy.length,12);
+assert.equal(Object.keys(argumentsData.coverage).length,19);
+assert(argumentsData.records.every(r=>g.byId.has(r.project)&&r.sources.length&&r.themes.every(t=>argumentsData.taxonomy.some(x=>x.id===t))));
+assert.equal(new Set(argumentsData.records.map(r=>r.id)).size,argumentsData.records.length);
 assert.equal(Object.values(timelineData.projects).filter(Boolean).length,18);
 assert.equal(Object.keys(timelineData.organizations).length,86);
 assert.equal(Object.values(timelineData.edges).filter(Boolean).length,139);
@@ -43,10 +48,10 @@ class Element{
 }
 const els=new Map(),get=id=>els.get(id)||els.set(id,new Element(id)).get(id);
 const families=['all','Ingénierie','Data centers'].map(f=>{let e=new Element(f);e.dataset.family=f;return e});
-const layouts=['network','orbit','clusters'].map(f=>{let e=new Element(f);e.dataset.layout=f;return e});
+const layouts=['network','orbit','clusters','themes'].map(f=>{let e=new Element(f);e.dataset.layout=f;return e});
 let frame;
 const doc={getElementById:get,querySelectorAll:s=>s==='[data-family]'?families:layouts,activeElement:new Element('body'),events:{},addEventListener(k,f){this.events[k]=f}};
-const context={window:{RTE_META:data,RTEForce:Force,RTEChronology:Chronology,RTE_TIMELINE:timelineData},document:doc,console,URL,matchMedia:()=>({matches:false}),devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame:f=>{frame=f}};
+const context={window:{RTE_META:data,RTEForce:Force,RTEChronology:Chronology,RTE_TIMELINE:timelineData,RTE_ARGUMENTS:argumentsData},document:doc,console,URL,matchMedia:()=>({matches:false}),devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame:f=>{frame=f}};
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(base,'assets/js/app.js'),'utf8'),context);
 assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
 assert(get('details').innerHTML.includes('Convergences documentées'));
@@ -63,6 +68,7 @@ doc.events.click({target:{closest:s=>s==='[data-node]'?{dataset:{node:'RTE'}}:nu
 get('clear-focus').onclick();get('open-method').onclick();assert(get('modal-content').innerHTML.includes('Landes de Gascogne'));
 get('close-modal').onclick();get('open-catalog').onclick();assert(get('catalog-list').innerHTML.includes('RTE'));
 get('close-modal').onclick();get('motion').onclick();for(const l of layouts){l.onclick();frame(2000)}
+layouts[0].onclick();
 console.log('Smoke tests OK (simulation et DOM simulé ; rendu Canvas si module disponible).');
 
 get('timeline-toggle').onclick();
@@ -81,3 +87,32 @@ assert(get('timeline-date').textContent.includes('hors chronologie'));
 get('timeline-close').onclick();assert.equal(get('timeline-panel').hidden,true);
 assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
 console.log('Chronology UI tests passed.');
+
+layouts[3].onclick();
+assert.equal(get('visible-count').textContent,'19 dossiers · 12 thèmes · 67 liens thématiques');
+assert.equal(get('position-section').hidden,true);
+assert.equal(get('theme-section').hidden,false);
+assert(get('details').innerHTML.includes('Pourquoi'));
+assert(get('theme-filters').innerHTML.includes('Consommation électrique'));
+if(actualCanvas&&process.env.RTE_THEME_PREVIEW){frame(6000);fs.writeFileSync(process.env.RTE_THEME_PREVIEW,actualCanvas.toBuffer('image/png'));}
+get('theme-matrix').onclick();
+assert(get('modal-content').innerHTML.includes('theme-matrix'));
+assert(get('modal-content').innerHTML.includes('Châteauroux'));
+const first=argumentsData.records[0]; const edgeid='theme-edge:'+first.project+':'+first.themes[0];
+doc.events.click({target:{closest:s=>s==='[data-theme-edge]'?{dataset:{themeEdge:edgeid}}:null}});
+assert(get('details').innerHTML.includes(first.summary));
+assert.equal(get('modal').open,false);
+get('theme-filters').events.click({target:{closest:()=>({dataset:{themeFilter:'eau'}})}});
+assert(get('visible-count').textContent.includes('1 thèmes'));
+assert(get('details').innerHTML.includes('Consommation d’eau'));
+get('reset-filters').onclick();
+assert.equal(get('visible-count').textContent,'19 dossiers · 12 thèmes · 67 liens thématiques');
+get('timeline-toggle').onclick();
+assert(get('visible-count').textContent.startsWith('1 dossiers'));
+assert(!get('details').innerHTML.includes('101'));
+get('timeline-full').onclick();
+assert.equal(get('visible-count').textContent,'19 dossiers · 12 thèmes · 67 liens thématiques');
+get('timeline-close').onclick();
+layouts[0].onclick();assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
+assert.equal(get('theme-section').hidden,true);
+console.log('Thematic UI tests passed.');

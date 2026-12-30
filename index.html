@@ -18,13 +18,16 @@
       <div class="section-header"><h2>Dossiers</h2><button class="text-btn" id="reset-filters">Réinitialiser</button></div>
       <div class="family-switch" role="group" aria-label="Famille de projets"><button data-family="all" class="selected">Tous</button><button data-family="Ingénierie">Réseau</button><button data-family="Data centers">Data centers</button></div>
       <div class="project-list" id="project-list"></div>
-      <section class="filter-section">
+      <section class="filter-section" id="position-section">
         <h2>Positions documentées</h2>
         <div id="position-filters"></div>
       </section>
+      <section class="filter-section" id="theme-section" hidden>
+        <h2>Motifs documentés</h2><p class="theme-hint">Nombre de dossiers par thème</p><div id="theme-filters"></div><button id="theme-matrix" class="control matrix-btn">Comparer les dossiers ↗</button>
+      </section>
       <section class="filter-section">
         <h2>Relations</h2>
-        <label class="filter-row"><input type="checkbox" id="show-relations" checked><span class="line-key relation"></span><span>Entre organisations</span></label>
+        <label class="filter-row" id="relations-row"><input type="checkbox" id="show-relations" checked><span class="line-key relation"></span><span>Entre organisations</span></label>
         <label class="filter-row"><input type="checkbox" id="show-rte" checked><span class="line-key rte"></span><span>RTE – projets</span></label>
         <label class="filter-row"><input type="checkbox" id="show-analytic" checked><span class="line-key analytic"></span><span>Rattachements analytiques</span></label>
       </section>
@@ -48,7 +51,7 @@
         </section>
         <div class="view-controls" role="group" aria-label="Disposition">
           <button data-layout="network" class="selected"><span>◉</span> Réseau</button><button data-layout="orbit"><span>◎</span> Orbites</button><button data-layout="clusters"><span>◌</span> Dossiers</button>
-          <button id="motion" class="motion-button" aria-pressed="true" title="Suspendre ou reprendre la simulation">Ⅱ</button>
+          <button data-layout="themes"><span>◇</span> Revendications</button><button id="motion" class="motion-button" aria-pressed="true" title="Suspendre ou reprendre la simulation">Ⅱ</button>
         </div>
         <div class="scale-info"><span id="zoom-label">100 %</span><span>Molette · zoom / glisser · déplacer</span></div>
       </div>
@@ -59,6 +62,7 @@
   <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" class="control" aria-label="Fermer">×</button></div><div id="modal-content"></div></dialog>
   <script src="data/meta.js"></script>
   <script src="data/timeline.js"></script>
+  <script src="data/arguments.js"></script>
   <script src="assets/js/physics.js"></script>
   <script src="assets/js/chronology.js"></script>
   <script src="assets/js/app.js"></script>
