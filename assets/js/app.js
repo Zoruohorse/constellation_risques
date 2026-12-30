@@ -529,5 +529,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!$('modal').open){e.preventDefault();$('search').focus()}if(e.key==='Escape'&&!$('modal').open){select(null);$('workspace').classList.remove('filters-open');if(matchMedia('(max-width:820px)').matches)$('workspace').classList.remove('details-open')}});
 $('date-label').textContent=fmtDate(data.version);
+function openRequestedView(){
+  if(window.location?.hash==='#revendications'&&state.layout!=='themes')setLayout('themes');
+}
+openRequestedView();
+window.addEventListener?.('hashchange',openRequestedView);
 sim.tick(155);resize();renderProjects();renderFilters();renderDetails();renderStatus();requestAnimationFrame(animate);
 })();

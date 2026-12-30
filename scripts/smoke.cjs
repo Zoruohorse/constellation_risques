@@ -116,3 +116,12 @@ get('timeline-close').onclick();
 layouts[0].onclick();assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
 assert.equal(get('theme-section').hidden,true);
 console.log('Thematic UI tests passed.');
+
+const deepLinkContext={...context,window:{...context.window,location:{hash:'#revendications'}}};
+vm.createContext(deepLinkContext);
+vm.runInContext(fs.readFileSync(path.join(base,'assets/js/app.js'),'utf8'),deepLinkContext);
+assert(layouts[3].classList.contains('selected'));
+assert.equal(get('visible-count').textContent,'19 dossiers · 12 thèmes · 67 liens thématiques');
+get('theme-matrix').onclick();
+assert.equal((get('modal-content').innerHTML.match(/data-theme-edge=/g)||[]).length,67);
+console.log('Direct link and 67 matrix cells verified.');
