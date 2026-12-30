@@ -1,0 +1,346 @@
+(function(){
+'use strict';
+const data=window.RTE_META, Force=window.RTEForce;
+const $=id=>document.getElementById(id);
+const graph=Force.makeGraph(data), sim=new Force.Simulation(graph);
+const palette={rte:'#72e5e3', engineering:'#76b8ff', dc:'#65d9c2', organization:'#d0e0ec', opposition:'#ff927c',recours:'#c6a4ff',reserve:'#78b9ff',contexte:'#8d9eae',relation:'#70e1b4',analytic:'#8190a3'};
+const names={opposition:'Opposition / mobilisation',recours:'Contestation juridique',reserve:'Réserve / critique',contexte:'Mention contextuelle'};
+const countKinds=Object.fromEntries(Object.keys(names).map(k=>[k,data.positions.filter(e=>e.kind===k).length]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const urlSafe=s=>{try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}};
+const fmtDate=s=>{if(!s)return 'Date non renseignée';const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'.'+m[2]+'.'+m[1]:String(s)};
+const byId=graph.byId;
+let state={family:'all',project:null,kinds:new Set(Object.keys(names)),relations:true,rte:true,analytic:true,layout:'network',labelMode:'key',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,selected:null,hover:null,activeNodes:graph.nodes,activeEdges:graph.edges};
+let width=1,height=1,dpr=1,camera={x:0,y:0,k:1},cameraGoal=null,fitPending=0,frameCount=0,time=0;
+const canvas=$('network'), context=canvas.getContext('2d'), plot=$('plot');
+function nodeColor(n){return n.type==='rte'?palette.rte:n.type==='project'?(n.family==='Ingénierie'?palette.engineering:palette.dc):palette.organization}
+function edgeColor(e){return e.kind==='rte'?(e.analytic?palette.analytic:palette.rte):(palette[e.kind]||palette.contexte)}
+function dot(c){return '<span class="dot" style="--dot:'+c+'"></span>'}
+function activeProjectIds(){return new Set(data.projects.filter(p=>(state.family==='all'||p.family===state.family)&&(!state.project||p.id===state.project)).map(p=>p.id))}
+function countRelated(id){return state.activeEdges.filter(e=>e.source===id||e.target===id).length}
+function renderProjects(){
+  const list=data.projects.slice().sort((a,b)=>a.family.localeCompare(b.family,'fr')||a.label.localeCompare(b.label,'fr')).filter(p=>state.family==='all'||p.family===state.family);
+  $('project-list').innerHTML=list.map(p=>'<button class="project-row '+(state.project===p.id?'selected':'')+'" data-project="'+esc(p.id)+'" aria-pressed="'+(state.project===p.id)+'">'+dot(p.family==='Ingénierie'?palette.engineering:palette.dc)+'<span>'+esc(p.label)+'</span><span class="project-count">'+data.positions.filter(e=>e.source===p.id&&state.kinds.has(e.kind)).length+'</span></button>').join('');
+  document.querySelectorAll('[data-family]').forEach(b=>{b.classList.toggle('selected',b.dataset.family===state.family);b.setAttribute('aria-pressed',String(b.dataset.family===state.family))});
+}
+function renderFilters(){
+  $('position-filters').innerHTML=Object.entries(names).map(([k,v])=>'<label class="filter-row"><input type="checkbox" data-kind="'+k+'" '+(state.kinds.has(k)?'checked':'')+'>'+dot(palette[k])+'<span>'+v+'</span><span class="count">'+countKinds[k]+'</span></label>').join('');
+  $('show-relations').checked=state.relations;$('show-rte').checked=state.rte;$('show-analytic').checked=state.analytic;
+}
+function applyFilters({fit=true}={}){
+  const ps=activeProjectIds();
+  const positions=graph.edges.filter(e=>names[e.kind]&&ps.has(e.project)&&state.kinds.has(e.kind));
+  const orgIds=new Set(positions.map(e=>e.target));
+  const activeNodes=graph.nodes.filter(n=>n.id==='RTE'||ps.has(n.id)||orgIds.has(n.id));
+  const ids=new Set(activeNodes.map(n=>n.id));
+  const activeEdges=graph.edges.filter(e=>{
+    if(!ids.has(e.source)||!ids.has(e.target))return false;
+    if(names[e.kind])return ps.has(e.project)&&state.kinds.has(e.kind);
+    if(e.kind==='rte')return state.rte&&(!e.analytic||state.analytic);
+    return state.relations&&ps.has(e.project);
+  });
+  const old=new Set(state.activeNodes.map(n=>n.id));
+  state.activeNodes=activeNodes;state.activeEdges=activeEdges;
+  sim.setVisible(activeNodes,activeEdges);
+  for(const n of activeNodes)if(!old.has(n.id)&&n.type!=='rte'){const t=sim.target.get(n.id);if(t){n.x=t.x;n.y=t.y;n.vx=n.vy=0;}}
+  if(state.selected&&!(state.selected.type==='edge'?activeEdges.includes(state.selected.item):ids.has(state.selected.item.id)))state.selected=null;
+  state.hover=null; $('tooltip').hidden=true;
+  if(!state.motion)sim.tick(120);
+  if(fit){fitPending=state.motion?48:0;fitView(true);}
+  renderProjects();renderFilters();renderDetails();renderStatus();
+}
+function renderStatus(){
+  const p=state.activeNodes.filter(n=>n.type==='project').length, o=state.activeNodes.filter(n=>n.type==='organization').length;
+  $('view-title').textContent=state.project?byId.get(state.project).label:state.family==='all'?'Vue nationale':state.family;
+  $('visible-count').textContent=p+' dossiers · '+o+' organisations · '+state.activeEdges.length+' liens';
+  $('empty-state').hidden=o>0;
+  $('clear-focus').hidden=!state.selected;
+  $('motion-status').textContent=state.motion?'Simulation active':'Simulation en pause';
+  $('live-dot').classList.toggle('paused',!state.motion);
+  $('motion').setAttribute('aria-pressed',String(state.motion));$('motion').textContent=state.motion?'Ⅱ':'▶';
+}
+function stat(label,val){return '<div class="stat"><strong>'+val+'</strong><span>'+label+'</span></div>'}
+function sourceLinks(sources){
+  const seen=new Set(), ss=(sources||[]).filter(s=>urlSafe(s.url)&&!seen.has(s.url)&&seen.add(s.url)); 
+  return ss.length?'<details class="source-block"><summary>'+ss.length+' source'+(ss.length>1?'s':'')+' du corpus</summary>'+ss.map(s=>'<a class="source-item" target="_blank" rel="noopener noreferrer" href="'+esc(urlSafe(s.url))+'"><strong>'+esc(s.title||s.url)+'</strong><span>'+esc([s.publisher,s.date?fmtDate(s.date):''].filter(Boolean).join(' · ')||'Référence du dépôt')+' ↗</span></a>').join('')+'</details>':'<p class="event-meta">Aucune URL probante associée dans le corpus.</p>';
+}
+function linkDetail(e,other){
+  const color=edgeColor(e), project=byId.get(e.project);
+  return '<button class="related" data-edge="'+esc(e.id)+'">'+dot(color)+'<span class="related-text">'+esc(other?other.label:e.label)+'<small>'+esc(other?e.label:(project?.label||''))+'</small></span><span class="arrow">›</span></button>';
+}
+function nodeButton(n,sub=''){return '<button class="related" data-node="'+esc(n.id)+'">'+dot(nodeColor(n))+'<span class="related-text">'+esc(n.label)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="arrow">›</span></button>'}
+function renderOverview(){
+  const active=state.activeNodes;const ps=active.filter(n=>n.type==='project'),os=active.filter(n=>n.type==='organization');
+  const positions=state.activeEdges.filter(e=>names[e.kind]), relations=state.activeEdges.filter(e=>e.kind==='relation');
+  const counts=Object.fromEntries(Object.keys(names).map(k=>[k,positions.filter(e=>e.kind===k).length]));
+  const mult=active.filter(n=>n.type==='organization'&&new Set(positions.filter(e=>e.target===n.id).map(e=>e.project)).size>1).length;
+  const full=state.family==='all'&&!state.project&&state.kinds.size===4;
+  return '<div class="eyebrow">Vue d’ensemble · '+fmtDate(data.version)+'</div><h2>Controverses<br>territoriales.</h2><p>Une lecture relationnelle des grands projets électriques et des raccordements de data centers, à partir des cartographies existantes.</p>'+
+    '<div class="stats">'+stat('Dossiers',ps.length)+stat('Organisations',os.length)+stat('Liens visibles',state.activeEdges.length)+'</div>'+
+    '<h3>Positions par dossier</h3><div class="mini-chart">'+Object.entries(counts).map(([k,v])=>'<span style="background:'+palette[k]+';flex:'+v+'"></span>').join('')+'</div>'+
+    Object.entries(names).map(([k,v])=>'<div class="legend-row">'+dot(palette[k])+'<span class="legend-label">'+v+'</span><span class="number">'+counts[k]+'</span></div>').join('')+
+    '<div class="rule"></div><h3>Lire la constellation</h3>'+
+    '<div class="legend-row">'+dot(palette.rte)+'RTE · point de référence</div><div class="legend-row">'+dot(palette.engineering)+'Projet d’ingénierie</div><div class="legend-row">'+dot(palette.dc)+'Projet de data center</div><div class="legend-row">'+dot(palette.organization)+'Organisation / collectif</div>'+
+    '<div class="legend-row"><span class="line-key rte"></span> Rôle RTE documenté</div><div class="legend-row"><span class="line-key analytic"></span> Rattachement analytique</div><div class="legend-row"><span class="line-key relation"></span> Relation publique documentée</div>'+
+    '<div class="rule"></div><h3>Convergences documentées</h3><p><strong>'+mult+'</strong> fiches présentes dans plusieurs dossiers et <strong>'+relations.length+'</strong> relations interorganisationnelles visibles'+(full?' dans le corpus consolidé':' pour les filtres actuels')+'.</p>'+
+    '<div class="note">La proximité graphique résulte de la simulation, et non d’un score de défiance, d’influence ou de risque. Une position sur un projet ne signifie pas une opposition directe à RTE.</div>'+
+    '<p>Clique sur un point ou un lien pour parcourir les relations et les sources. Le focus d’une organisation fait ressortir ses liens vers RTE via les dossiers documentés, sans ajouter de relation directe.</p><button class="control" data-method>Voir la méthode et les limites ↗</button>';
+}
+function renderNode(n){
+  const edges=state.activeEdges.filter(e=>e.source===n.id||e.target===n.id);
+  const title='<button class="back-btn" data-overview>← Vue d’ensemble</button><div class="eyebrow">'+(n.type==='rte'?'Référence centrale':n.type==='project'?'Dossier · '+esc(n.family):'Fiche organisation')+'</div><h2>'+esc(n.label)+'</h2>';
+  let content=title;
+  if(n.type==='rte'){
+    const factual=edges.filter(e=>!e.analytic), analytical=edges.filter(e=>e.analytic);
+    content+='<p>Réseau de Transport d’Électricité. Les arêtes relient RTE aux dossiers du corpus, en distinguant son rôle documenté d’un simple périmètre d’analyse.</p><div class="stats">'+stat('Dossiers liés',edges.length)+stat('Rôle documenté',factual.length)+stat('Périmètre seul',analytical.length)+'</div><h3>Dossiers liés</h3>'+edges.map(e=>linkDetail(e,e.b)).join('');
+  }else if(n.type==='project'){
+    const ps=edges.filter(e=>names[e.kind]), re=edges.filter(e=>e.kind==='rte');
+    content+='<span class="pill">'+esc(n.family)+'</span><span class="pill">'+esc(n.rteRole)+'</span><p>'+esc(n.notes||'Dossier issu du corpus des cartographies territoriales.')+'</p><div class="detail-actions"><button class="control" data-isolate="'+esc(n.id)+'">'+(state.project===n.id?'Tous les dossiers':'Isoler ce dossier')+'</button><a class="control" href="'+esc(urlSafe(n.pages))+'" target="_blank" rel="noopener noreferrer">Cartographie source ↗</a></div>'+
+      '<div class="stats">'+stat('Fiches liées',new Set(ps.map(e=>e.target)).size)+stat('Positions',ps.length)+stat('Lien RTE',re.length)+'</div><h3>Rôle de RTE</h3>'+(re.length?re.map(e=>'<div class="event-meta">'+esc(e.label)+'</div>'+sourceLinks(e.sources)).join(''):'<p>Non visible avec les filtres actuels.</p>')+
+      '<h3>Positions et mentions</h3>'+ps.map(e=>linkDetail(e,e.b)).join('');
+  }else{
+    const ps=edges.filter(e=>names[e.kind]), re=edges.filter(e=>e.kind==='relation');
+    const hist=n.history==='creation_doc'?'Création liée au dossier documentée':'Historicité non qualifiée';
+    content+='<span class="pill">'+esc(hist)+'</span><p>'+esc(n.history_note)+'</p><p>Première date de source : '+esc(fmtDate(n.first_source_date))+'.</p><div class="stats">'+stat('Dossiers',new Set(ps.map(e=>e.project)).size)+stat('Positions',ps.length)+stat('Relations',re.length)+'</div>'+
+      '<h3>Positions et mentions par dossier</h3>'+(ps.length?ps.map(e=>linkDetail(e,e.a)).join(''):'<p>Aucune visible.</p>')+
+      '<h3>Relations publiques documentées</h3>'+(re.length?re.map(e=>linkDetail(e,e.a.id===n.id?e.b:e.a)).join(''):'<p>Aucune relation visible dans les filtres actuels.</p>')+
+      '<div class="note">Les relations et positions décrivent des faits rapportés dans des dossiers précis ; elles ne qualifient pas une relation générale avec RTE.</div>';
+    if(n.history_sources?.length)content+='<h3>Historicité</h3>'+sourceLinks(n.history_sources);
+  }
+  return content;
+}
+function renderEdge(e){
+  const p=byId.get(e.project),a=e.a,b=e.b;
+  return '<button class="back-btn" data-overview>← Vue d’ensemble</button><div class="eyebrow">Relation · '+esc(e.kind==='rte'?'RTE / projet':e.kind==='relation'?'Interorganisationnelle':'Position sur un dossier')+'</div><h2>'+esc(e.label)+'</h2><p>'+dot(edgeColor(e))+' '+esc(p?.label||'')+'</p>'+
+    '<h3>Entités reliées</h3>'+nodeButton(a)+nodeButton(b)+'<div class="rule"></div><h3>Justification dans le corpus</h3>'+
+    (e.analytic?'<div class="note">Ce rattachement délimite le périmètre de la cartographie. Il ne prouve pas une implication opérationnelle de RTE.</div>':'<p>Qualification reprise des données consolidées du dossier. Les sources sont celles des cartographies initiales.</p>')+
+    sourceLinks(e.sources)+(p?'<div class="detail-actions"><a class="control" target="_blank" rel="noopener noreferrer" href="'+esc(urlSafe(p.pages))+'">Consulter la cartographie ↗</a></div>':'')+
+    '<div class="note">Le lien ne signifie ni coordination permanente ni qualification de danger ; il désigne uniquement le fait documenté.</div>';
+}
+function renderDetails(){
+  const s=state.selected;
+  $('details').innerHTML=s?(s.type==='edge'?renderEdge(s.item):renderNode(s.item)):renderOverview();
+  $('details').scrollTop=0;
+}
+function showPanel(){const w=$('workspace');w.classList.remove('details-hidden');w.classList.add('details-open');w.classList.remove('filters-open');$('toggle-details').setAttribute('aria-expanded','true')}
+function select(item,type='node',open=true){
+  state.selected=item?{type,item}:null;state.hover=null;$('tooltip').hidden=true;
+  if(item&&open)showPanel();renderDetails();renderStatus();
+}
+function resetFilters(){state.family='all';state.project=null;state.kinds=new Set(Object.keys(names));state.relations=state.rte=state.analytic=true;state.selected=null;applyFilters();}
+function selectProject(id){state.project=state.project===id?null:id;state.selected=state.project?{type:'node',item:byId.get(id)}:null;applyFilters();if(state.project)showPanel();}
+function selectFromIndex(id){
+  const n=byId.get(id);if(!n)return;
+  if(!state.activeNodes.includes(n)){resetFilters();}
+  select(n);const p=screen(n);if(p.x<30||p.x>width-30||p.y<65||p.y>height-60){cameraGoal={x:n.x,y:n.y,k:Math.max(camera.k,.8)};}
+  if($('modal').open)$('modal').close();$('search-results').hidden=true;$('search').value='';
+}
+function renderMethod(){
+  $('modal-title').textContent='Méthodologie et limites';
+  $('modal-content').innerHTML='<p><strong>Corpus : '+esc(data.version)+'</strong> · '+data.projects.length+' dossiers. Les données proviennent des dépôts GitHub de cartographie existants.</p>'+
+    Object.entries({Périmètre:data.method.coverage,Unités:data.method.unit,Positions:data.method.position,Relations:data.method.network,Recoupements:data.method.territory,Historicité:data.method.history,'Landes de Gascogne':data.method.landes,Confidentialité:data.method.privacy}).map(([k,v])=>'<h3>'+esc(k)+'</h3><p>'+esc(v)+'</p>').join('')+
+    '<h3>Lecture graphique</h3><p>La force de rapprochement provient des liens et des attracteurs propres à chaque disposition. Les couleurs des lignes décrivent leur type, non une hiérarchie. Les organisations multi-dossiers ont un anneau et une taille légèrement supérieure. Les dimensions des points n’expriment pas de dangerosité. Le point RTE est fixe ; les autres peuvent être déplacés. Aucun lien non documenté n’est ajouté en dehors des deux rattachements analytiques explicitement distingués.</p><h3>Synthèse du corpus</h3><p>Sur les 112 fiches, 11 apparaissent dans plusieurs dossiers avec les mentions contextuelles, et 3 cumulent une position d’opposition ou de recours sur plusieurs dossiers. Les recoupements ne suffisent pas à établir une coordination nationale. Les relations publiques documentées sont consultables au niveau des arêtes. Les projets de Béthune et Bordeaux sont rattachés au périmètre analytique, sans rôle RTE documenté dans les preuves retenues.</p>';
+  $('modal').showModal();
+}
+function renderCatalog(){
+  $('modal-title').textContent='Index des dossiers et organisations';
+  $('modal-content').innerHTML='<input id="catalog-search" type="search" aria-label="Filtrer l’index" placeholder="Filtrer les fiches…"><div id="catalog-list"></div>';
+  const list=()=>{const q=normalize($('catalog-search').value);$('catalog-list').innerHTML=graph.nodes.filter(n=>normalize(n.label).includes(q)).sort((a,b)=>a.type.localeCompare(b.type)||a.label.localeCompare(b.label,'fr')).map(n=>'<button class="catalog-row" data-node="'+esc(n.id)+'">'+dot(nodeColor(n))+'<span>'+esc(n.label)+'</span><span class="result-kind">'+(n.type==='organization'?'Organisation':n.type==='project'?'Dossier':'Référence')+'</span></button>').join('')||'<p>Aucun résultat.</p>'};
+  $('catalog-search').addEventListener('input',list);list();$('modal').showModal();$('catalog-search').focus();
+}
+function search(){const q=normalize($('search').value.trim());const list=$('search-results');if(!q){list.hidden=true;return;}const matches=graph.nodes.filter(n=>normalize(n.label).includes(q)).sort((a,b)=>Number(!normalize(a.label).startsWith(q))-Number(!normalize(b.label).startsWith(q))||a.label.localeCompare(b.label,'fr')).slice(0,12);list.innerHTML=matches.map(n=>'<button data-node="'+esc(n.id)+'">'+dot(nodeColor(n))+'<span>'+esc(n.label)+'</span><span class="result-kind">'+(n.type==='organization'?'Organisation':n.type==='project'?'Dossier':'Référence')+'</span></button>').join('')||'<div style="padding:10px;color:#a5b7c8">Aucun résultat</div>';list.hidden=false;}
+/* Rendu du réseau : géométrie des courbes et des points. */
+const rgba=(hex,a)=>{const h=hex.slice(1);return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+','+a+')'};
+function screen(n){return{x:width/2+(n.x-camera.x)*camera.k,y:height/2+(n.y-camera.y)*camera.k}}
+function world(x,y){return{x:(x-width/2)/camera.k+camera.x,y:(y-height/2)/camera.k+camera.y}}
+function nodeRadius(n){return n.type==='rte'?Math.max(14,Math.min(31,n.r*camera.k)):n.type==='project'?Math.max(5.5,Math.min(19,n.r*camera.k)):Math.max(3,Math.min(13,n.r*camera.k));}
+function fitView(smooth=false){
+  if(width<2||height<2)return;
+  const nodes=state.activeNodes;
+  const maxX=Math.max(95,...nodes.map(n=>Math.abs(n.x)+n.r+30));
+  const maxY=Math.max(95,...nodes.map(n=>Math.abs(n.y)+n.r+30));
+  const k=Math.max(.15,Math.min(1.7,(width-52)/(maxX*2),(height-116)/(maxY*2)));
+  if(smooth)cameraGoal={x:0,y:0,k};else{camera={x:0,y:0,k};cameraGoal=null;}
+}
+function zoomAt(mult,x=width/2,y=height/2){
+  cameraGoal=null;const before=world(x,y);camera.k=Math.max(.13,Math.min(4.5,camera.k*mult));camera.x=before.x-(x-width/2)/camera.k;camera.y=before.y-(y-height/2)/camera.k;fitPending=0;
+}
+function curve(e){
+  const p=screen(e.a),q=screen(e.b);const dx=q.x-p.x,dy=q.y-p.y,len=Math.max(1,Math.hypot(dx,dy));
+  const sign=Force.hash(e.id+'bend')>.5?1:-1;const amplitude=(e.kind==='relation'?.21:e.kind==='rte'?.09:.115)*Math.min(len,300)*sign;
+  return {p,q,c:{x:(p.x+q.x)/2-dy/len*amplitude,y:(p.y+q.y)/2+dx/len*amplitude}};
+}
+function onCurve(c,t){const u=1-t;return{x:u*u*c.p.x+2*u*t*c.c.x+t*t*c.q.x,y:u*u*c.p.y+2*u*t*c.c.y+t*t*c.q.y}}
+function drawCurve(e,focus,active){
+  const c=curve(e),color=edgeColor(e);context.beginPath();context.moveTo(c.p.x,c.p.y);context.quadraticCurveTo(c.c.x,c.c.y,c.q.x,c.q.y);
+  const alpha=focus?(active?.86:.045):(e.kind==='rte'?.52:e.kind==='relation'?.53:.36);
+  context.strokeStyle=rgba(color,alpha);context.lineWidth=focus&&active?1.65:e.kind==='rte'?1.05:e.kind==='relation'?1.05:.75;
+  context.setLineDash(e.analytic?[5,4]:e.kind==='contexte'?[2,4]:[]);
+  if(focus&&active){context.shadowColor=rgba(color,.65);context.shadowBlur=6}
+  context.stroke();context.shadowBlur=0;context.setLineDash([]);
+  if(state.motion&&!e.analytic&&(focus&&active||(!focus&&e.kind==='rte'&&Number(e.id.slice(1))%3===0))){
+    const t=(time*.00019+Force.hash(e.id))%1,q=onCurve(c,t);
+    context.fillStyle=rgba(color,focus?.72:.55);context.beginPath();context.arc(q.x,q.y,focus?1.8:1.25,0,Math.PI*2);context.fill();
+  }
+}
+function drawNode(n,focus,active,primary){
+  const p=screen(n),r=nodeRadius(n),color=nodeColor(n),a=focus?(active?1:.13):1;
+  context.globalAlpha=a;context.shadowBlur=primary?23:n.type==='rte'?22:n.type==='project'?13:5;context.shadowColor=color;
+  if(n.type==='rte'){
+    context.beginPath();context.arc(p.x,p.y,r+6+Math.sin(time*.0016)*1.5,0,Math.PI*2);context.strokeStyle=rgba(color,.38);context.lineWidth=1;context.stroke();
+    context.fillStyle='#153f47';context.beginPath();context.arc(p.x,p.y,r,0,Math.PI*2);context.fill();context.strokeStyle=color;context.lineWidth=1.5;context.stroke();
+    context.shadowBlur=0;context.font='700 '+Math.max(10,Math.min(17,r*.74))+'px system-ui';context.textAlign='center';context.textBaseline='middle';context.fillStyle='#e7ffff';context.fillText('RTE',p.x,p.y);
+  }else if(n.type==='project'){
+    // Un projet se distingue par un disque bordé et un noyau opaque.
+    context.beginPath();context.arc(p.x,p.y,r,0,Math.PI*2);context.fillStyle=rgba(color,.15);context.fill();context.strokeStyle=color;context.lineWidth=1.3;context.stroke();
+    context.beginPath();context.arc(p.x,p.y,Math.max(2.6,r*.47),0,Math.PI*2);context.fillStyle=color;context.fill();
+  }else{
+    const kinds=state.activeEdges.filter(e=>e.target===n.id&&names[e.kind]).map(e=>e.kind);
+    const uniq=[...new Set(kinds)];
+    context.beginPath();context.arc(p.x,p.y,r,0,Math.PI*2);context.fillStyle='#0a1520';context.fill();
+    context.strokeStyle=color;context.lineWidth=1.1;context.stroke();
+    if(uniq.length===1){context.beginPath();context.arc(p.x,p.y,Math.max(1.15,r*.48),0,Math.PI*2);context.fillStyle=palette[uniq[0]];context.fill();}
+    else if(uniq.length>1){uniq.forEach((k,i)=>{context.beginPath();context.arc(p.x,p.y,Math.max(1.2,r*.57),i*Math.PI*2/uniq.length,(i+1)*Math.PI*2/uniq.length);context.strokeStyle=palette[k];context.lineWidth=1.25;context.stroke()});}
+    if(n.projectIds.length>1){context.beginPath();context.arc(p.x,p.y,r+3.1,0,Math.PI*2);context.strokeStyle=rgba(color,.6);context.lineWidth=.8;context.stroke();}
+  }
+  if(primary&&n.type!=='rte'){context.shadowBlur=0;context.beginPath();context.arc(p.x,p.y,r+7,0,Math.PI*2);context.strokeStyle='#e6feff';context.lineWidth=1.25;context.stroke();}
+  context.globalAlpha=1;context.shadowBlur=0;
+}
+function getFocus(){
+  const selection=state.hover||state.selected;
+  if(!selection)return {activeNodes:new Set(),activeEdges:new Set(),primary:new Set(),focus:false};
+  const item=selection.item,an=new Set(),ae=new Set(),primary=new Set();
+  const add=e=>{an.add(e.source);an.add(e.target);ae.add(e.id)};
+  const rtePath=project=>{for(const e of state.activeEdges)if(e.kind==='rte'&&e.target===project)add(e)};
+  if(selection.type==='edge'){
+    add(item);primary.add(item.a.id);primary.add(item.b.id);
+    if(item.kind!=='rte'){
+      rtePath(item.project);
+      if(item.kind==='relation')for(const e of state.activeEdges)if(names[e.kind]&&e.project===item.project&&(e.target===item.source||e.target===item.target))add(e);
+    }
+  }else{
+    an.add(item.id);primary.add(item.id);
+    for(const e of state.activeEdges)if(e.source===item.id||e.target===item.id){
+      add(e);
+      if(item.type==='organization'&&names[e.kind])rtePath(e.project);
+    }
+    if(item.type==='project')for(const e of state.activeEdges)if(e.kind==='relation'&&e.project===item.id&&an.has(e.source)&&an.has(e.target))add(e);
+  }
+  return {activeNodes:an,activeEdges:ae,primary,focus:true};
+}
+function labelNodes(f){
+  const candidates=state.activeNodes.filter(n=>n.type!=='rte'&&(f.focus?f.activeNodes.has(n.id):state.labelMode==='all'||state.labelMode==='key'&&(n.type==='project'||n.projectIds?.length>1)));
+  candidates.sort((a,b)=>Number(f.primary.has(b.id))-Number(f.primary.has(a.id))||Number(b.type==='project')-Number(a.type==='project')||a.label.localeCompare(b.label));
+  const boxes=state.activeNodes.filter(n=>n.type==='rte'||n.type==='project').map(n=>{
+    const p=screen(n),r=nodeRadius(n)+(n.type==='rte'?8:2);
+    return{x:p.x-r,y:p.y-r,w:2*r,h:2*r};
+  });
+  for(const n of candidates){
+    const p=screen(n),r=nodeRadius(n),primary=f.primary.has(n.id);
+    // Les étiquettes se décalent selon les places disponibles.
+    const short=n.label.length>35&&!primary&&camera.k<1?n.label.slice(0,32)+'…':n.label;
+    const size=primary?12:n.type==='project'?11:10;
+    context.font=(primary?'700 ':n.type==='project'?'600 ':'400 ')+size+'px system-ui';
+    const w=context.measureText(short).width+8,h=size+6;
+    const opts=[{x:p.x+r+6,y:p.y-h/2},{x:p.x-w-r-6,y:p.y-h/2},{x:p.x-w/2,y:p.y+r+5},{x:p.x-w/2,y:p.y-r-h-5},{x:p.x+r+6,y:p.y-r-h-3},{x:p.x-w-r-6,y:p.y+r+3},{x:p.x+r+6,y:p.y+r+3},{x:p.x-w-r-6,y:p.y-r-h-3}];
+    const valid=o=>o.x>4&&o.y>56&&o.x+w<width-4&&o.y+h<height-55&&!boxes.some(b=>o.x<b.x+b.w&&o.x+w>b.x&&o.y<b.y+b.h&&o.y+h>b.y);
+    let b=opts.find(valid);if(!b&&primary)b=opts.find(o=>o.x>4&&o.x+w<width-4&&o.y>56&&o.y+h<height-55)||opts[0];if(!b)continue;
+    boxes.push({...b,w,h});
+    context.fillStyle=rgba('#08121e',primary?.94:.80);context.fillRect(b.x,b.y,w,h);
+    context.textBaseline='middle';context.textAlign='left';context.fillStyle=primary?'#f0ffff':n.type==='project'?nodeColor(n):'#c1d5e0';context.fillText(short,b.x+4,b.y+h/2);
+  }
+}
+function draw(){
+  context.setTransform(dpr,0,0,dpr,0,0);context.clearRect(0,0,width,height);
+  const f=getFocus();
+  if(state.layout==='orbit'){
+    let rings=[...new Set([...sim.target.values()].map(q=>Math.round(Math.hypot(q.x,q.y)/55)*55))].filter(r=>r>=110).sort((a,b)=>a-b);
+    const center=screen({x:0,y:0});for(const r of rings){context.beginPath();context.arc(center.x,center.y,r*camera.k,0,Math.PI*2);context.strokeStyle='#517a901a';context.lineWidth=1;context.setLineDash([2,8]);context.stroke();context.setLineDash([]);}
+  }
+  for(const e of state.activeEdges)if(!f.activeEdges.has(e.id))drawCurve(e,f.focus,false);
+  for(const e of state.activeEdges)if(f.activeEdges.has(e.id))drawCurve(e,true,true);
+  for(const n of state.activeNodes)if(!f.activeNodes.has(n.id))drawNode(n,f.focus,false,false);
+  for(const n of state.activeNodes)if(f.activeNodes.has(n.id))drawNode(n,true,true,f.primary.has(n.id));
+  labelNodes(f);
+  $('zoom-label').textContent=Math.round(camera.k*100)+' %';
+}
+function hit(x,y){
+  let best=null,dd=Infinity;
+  for(const n of state.activeNodes){const p=screen(n),d=Math.hypot(x-p.x,y-p.y);if(d<=Math.max(nodeRadius(n)+4,8)&&d<dd){best={type:'node',item:n};dd=d}}
+  if(best)return best;
+  // Les arêtes sont également sélectionnables, dans une tolérance de 4px.
+  for(const e of state.activeEdges){
+    const c=curve(e);let prev=c.p;
+    for(let i=1;i<=16;i++){const q=onCurve(c,i/16),vx=q.x-prev.x,vy=q.y-prev.y,l=vx*vx+vy*vy,t=l?Math.max(0,Math.min(1,((x-prev.x)*vx+(y-prev.y)*vy)/l)):0;const d=Math.hypot(x-prev.x-t*vx,y-prev.y-t*vy);if(d<4&&d<dd){dd=d;best={type:'edge',item:e}}prev=q}
+  }return best;
+}
+function showTooltip(h,x,y){
+  const t=$('tooltip');if(!h){t.hidden=true;return;}
+  const n=h.item;
+  t.innerHTML=h.type==='node'?'<strong>'+esc(n.label)+'</strong><span>'+esc(n.type==='rte'?'Point central · RTE':n.type==='project'?n.family:'Organisation / collectif')+' · '+countRelated(n.id)+' liens visibles</span>':'<strong>'+esc(n.label)+'</strong><span>'+esc(n.a.label)+' ↔ '+esc(n.b.label)+'</span>';
+  t.hidden=false;t.style.left=Math.max(5,Math.min(width-t.offsetWidth-5,x+15))+'px';t.style.top=Math.max(5,Math.min(height-t.offsetHeight-5,y+15))+'px';
+}
+function resize(){
+  const b=plot.getBoundingClientRect();width=Math.max(1,b.width);height=Math.max(1,b.height);dpr=Math.max(1,Math.min(2,devicePixelRatio||1));canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);fitView(false);
+}
+new ResizeObserver(resize).observe(plot);
+let pointer=null;
+const loc=e=>{const b=canvas.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+canvas.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;const p=loc(e),h=hit(p.x,p.y);
+  pointer={id:e.pointerId,x:p.x,y:p.y,px:p.x,py:p.y,hit:h,moved:false,dragNode:h?.type==='node'&&h.item.id!=='RTE'?h.item:null};
+  canvas.setPointerCapture(e.pointerId);cameraGoal=null;fitPending=0;
+});
+canvas.addEventListener('pointermove',e=>{
+  const p=loc(e);
+  if(pointer&&pointer.id===e.pointerId){
+    if(!pointer.moved&&Math.hypot(p.x-pointer.x,p.y-pointer.y)>4){pointer.moved=true;canvas.classList.add('dragging');state.hover=null;$('tooltip').hidden=true;}
+    if(pointer.moved){if(pointer.dragNode){const q=world(p.x,p.y),n=pointer.dragNode;n.fx=q.x;n.fy=q.y;n.x=q.x;n.y=q.y;sim.heat(.75);if(!state.motion)sim.tick(2);}else{camera.x-=(p.x-pointer.px)/camera.k;camera.y-=(p.y-pointer.py)/camera.k;}}
+    pointer.px=p.x;pointer.py=p.y;
+  }else{const h=hit(p.x,p.y);state.hover=h;canvas.style.cursor=h?'pointer':'grab';showTooltip(h,p.x,p.y);}
+});
+function endPointer(e,cancel=false){
+  if(!pointer||pointer.id!==e.pointerId)return;const drag=pointer;
+  if(drag.dragNode&&drag.moved){drag.dragNode.fx=null;drag.dragNode.fy=null;sim.heat(.7);}
+  pointer=null;canvas.classList.remove('dragging');
+  if(!cancel&&!drag.moved)select(drag.hit?.item||null,drag.hit?.type||'node');
+}
+canvas.addEventListener('pointerup',e=>endPointer(e));canvas.addEventListener('pointercancel',e=>endPointer(e,true));canvas.addEventListener('pointerleave',()=>{if(!pointer){state.hover=null;$('tooltip').hidden=true;}});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);zoomAt(Math.exp(-e.deltaY*.0012),p.x,p.y);},{passive:false});
+canvas.addEventListener('dblclick',e=>{const p=loc(e);zoomAt(1.3,p.x,p.y)});
+function animate(ts){
+  if(state.motion){sim.phase=ts*.00055;sim.tick();time=ts;}else if(pointer?.dragNode&&pointer.moved){sim.tick(1);}
+  if(fitPending>0&&--fitPending===0)fitView(true);
+  if(cameraGoal){const g=cameraGoal;camera.x+=(g.x-camera.x)*.13;camera.y+=(g.y-camera.y)*.13;camera.k+=(g.k-camera.k)*.13;if(Math.abs(g.k-camera.k)<.001&&Math.hypot(g.x-camera.x,g.y-camera.y)<.2){camera={...g};cameraGoal=null}}
+  draw();frameCount++;requestAnimationFrame(animate);
+}
+/* Interactions et navigation accessible via l’index. */
+$('project-list').addEventListener('click',e=>{const b=e.target.closest('[data-project]');if(b)selectProject(b.dataset.project)});
+document.querySelectorAll('[data-family]').forEach(b=>b.onclick=()=>{state.family=b.dataset.family;state.project=null;state.selected=null;applyFilters()});
+$('position-filters').addEventListener('change',e=>{const k=e.target.dataset.kind;if(!k)return;e.target.checked?state.kinds.add(k):state.kinds.delete(k);applyFilters()});
+for(const [id,k] of [['show-relations','relations'],['show-rte','rte'],['show-analytic','analytic']])$(id).onchange=e=>{state[k]=e.target.checked;applyFilters({fit:false})};
+$('reset-filters').onclick=resetFilters;
+document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{state.layout=b.dataset.layout;document.querySelectorAll('[data-layout]').forEach(q=>{q.classList.toggle('selected',q===b);q.setAttribute('aria-pressed',String(q===b))});sim.setMode(state.layout);if(!state.motion){sim.tick(180);fitView(true)}else{fitPending=60;fitView(true)}});
+$('motion').onclick=()=>{state.motion=!state.motion;if(state.motion)sim.heat(.3);renderStatus()};
+$('label-mode').onclick=()=>{state.labelMode={key:'all',all:'off',off:'key'}[state.labelMode];$('label-mode').textContent='Noms : '+({key:'repères',all:'tous',off:'masqués'}[state.labelMode]);};
+$('fit').onclick=()=>fitView(true);$('zoom-in').onclick=()=>zoomAt(1.25);$('zoom-out').onclick=()=>zoomAt(.8);
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await plot.requestFullscreen()}catch{}};
+$('clear-focus').onclick=()=>select(null);
+$('toggle-details').onclick=()=>{const w=$('workspace'),mobile=matchMedia('(max-width:820px)').matches;let show;if(mobile){show=!w.classList.contains('details-open');w.classList.toggle('details-open',show);w.classList.remove('filters-open')}else{show=w.classList.contains('details-hidden');w.classList.toggle('details-hidden',!show)}$('toggle-details').setAttribute('aria-expanded',String(show))};
+$('toggle-filters').onclick=()=>{$('workspace').classList.toggle('filters-open');$('workspace').classList.remove('details-open')};
+$('open-method').onclick=renderMethod;$('open-catalog').onclick=renderCatalog;$('close-modal').onclick=()=>$('modal').close();
+$('search').addEventListener('input',search);$('search').addEventListener('focus',search);$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('search-results').querySelector('[data-node]');if(b){e.preventDefault();selectFromIndex(b.dataset.node)}}if(e.key==='Escape')$('search-results').hidden=true;});
+document.addEventListener('click',e=>{
+  const node=e.target.closest('[data-node]'),edge=e.target.closest('[data-edge]'),iso=e.target.closest('[data-isolate]');
+  if(node)selectFromIndex(node.dataset.node);
+  if(edge){const item=graph.edges.find(x=>x.id===edge.dataset.edge);if(item)select(item,'edge')}
+  if(iso)selectProject(iso.dataset.isolate);
+  if(e.target.closest('[data-overview]'))select(null);
+  if(e.target.closest('[data-method]'))renderMethod();
+  if(!e.target.closest('.search-wrap'))$('search-results').hidden=true;
+});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!$('modal').open){e.preventDefault();$('search').focus()}if(e.key==='Escape'&&!$('modal').open){select(null);$('workspace').classList.remove('filters-open');if(matchMedia('(max-width:820px)').matches)$('workspace').classList.remove('details-open')}});
+$('date-label').textContent=fmtDate(data.version);
+sim.tick(155);resize();renderProjects();renderFilters();renderDetails();renderStatus();requestAnimationFrame(animate);
+})();

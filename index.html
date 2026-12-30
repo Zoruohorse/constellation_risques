@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>RTE — Constellation des controverses</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div><div><h1>RTE <span>/</span> Constellation</h1><p>Observatoire des controverses territoriales</p></div></div>
+    <div class="search-wrap"><span aria-hidden="true" class="search-icon">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Rechercher un dossier ou une organisation…" aria-label="Rechercher"><kbd>/</kbd><div id="search-results" class="search-results" hidden></div></div>
+    <nav class="top-actions"><button id="open-method" class="plain">Méthodologie</button><button id="open-catalog" class="plain">Index</button><button id="toggle-details" class="outline" aria-expanded="true">Fiche <span>↗</span></button></nav>
+  </header>
+  <main class="workspace" id="workspace">
+    <aside class="left-panel" id="left-panel" aria-label="Filtres">
+      <div class="section-header"><h2>Dossiers</h2><button class="text-btn" id="reset-filters">Réinitialiser</button></div>
+      <div class="family-switch" role="group" aria-label="Famille de projets"><button data-family="all" class="selected">Tous</button><button data-family="Ingénierie">Réseau</button><button data-family="Data centers">Data centers</button></div>
+      <div class="project-list" id="project-list"></div>
+      <section class="filter-section">
+        <h2>Positions documentées</h2>
+        <div id="position-filters"></div>
+      </section>
+      <section class="filter-section">
+        <h2>Relations</h2>
+        <label class="filter-row"><input type="checkbox" id="show-relations" checked><span class="line-key relation"></span><span>Entre organisations</span></label>
+        <label class="filter-row"><input type="checkbox" id="show-rte" checked><span class="line-key rte"></span><span>RTE – projets</span></label>
+        <label class="filter-row"><input type="checkbox" id="show-analytic" checked><span class="line-key analytic"></span><span>Rattachements analytiques</span></label>
+      </section>
+      <div class="left-footer">Corpus GitHub · <span id="date-label"></span></div>
+    </aside>
+    <section class="plot" id="plot" aria-label="Carte interactive">
+      <canvas id="network" role="img" aria-label="Réseau des dossiers et organisations. Les fiches sont également accessibles via l'index."></canvas>
+      <div class="plot-top">
+        <div><div class="live"><span class="live-dot" id="live-dot"></span><span id="motion-status">Simulation active</span></div><div class="view-title" id="view-title">Vue nationale</div><div class="view-meta" id="visible-count"></div></div>
+        <div class="map-actions"><button id="toggle-filters" class="control mobile-filter" title="Afficher les filtres">Filtres</button><button id="clear-focus" class="control" hidden>Quitter le focus ×</button><button id="label-mode" class="control" title="Choisir le niveau d'étiquettes">Noms : repères</button></div>
+      </div>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div class="zoom-controls" role="group" aria-label="Navigation dans le graphe">
+        <button id="zoom-in" title="Zoom avant" aria-label="Zoom avant">+</button><button id="zoom-out" title="Zoom arrière" aria-label="Zoom arrière">−</button><button id="fit" title="Recentrer" aria-label="Recentrer">⌖</button><button id="fullscreen" title="Plein écran" aria-label="Plein écran">⛶</button>
+      </div>
+      <div class="plot-bottom">
+        <div class="view-controls" role="group" aria-label="Disposition">
+          <button data-layout="network" class="selected"><span>◉</span> Réseau</button><button data-layout="orbit"><span>◎</span> Orbites</button><button data-layout="clusters"><span>◌</span> Dossiers</button>
+          <button id="motion" class="motion-button" aria-pressed="true" title="Suspendre ou reprendre la simulation">Ⅱ</button>
+        </div>
+        <div class="scale-info"><span id="zoom-label">100 %</span><span>Molette · zoom / glisser · déplacer</span></div>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>Aucune position correspondant aux filtres.</div>
+    </section>
+    <aside class="right-panel" id="details" aria-label="Fiche et sources" aria-live="polite"></aside>
+  </main>
+  <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" class="control" aria-label="Fermer">×</button></div><div id="modal-content"></div></dialog>
+  <script src="data/meta.js"></script>
+  <script src="assets/js/physics.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
