@@ -3,10 +3,10 @@
 const data=window.RTE_META, Force=window.RTEForce;
 const $=id=>document.getElementById(id);
 const graph=Force.makeGraph(data), sim=new Force.Simulation(graph);
-const timeline=window.RTEChronology.build(data,graph,window.RTE_TIMELINE);
+const timeline=window.RTEChronology.build(data,graph,window.RTE_TIMELINE,window.RTE_PERIODS,window.RTE_ARGUMENTS.records);
 let chronology={enabled:false,index:0,playing:false,speed:1,lastTick:null,newest:new Set(),delta:'',flashUntil:0};
 let timelineSnapshot=timeline.snapshot(null);
-const timelineDate=()=>chronology.enabled&&chronology.index<timeline.steps.length?timeline.steps[chronology.index]:null;
+const timelineDate=()=>chronology.enabled&&chronology.index<timeline.steps.length?(chronology.at||timeline.steps[chronology.index]):null;
 let timelineHeight=0;
 const measureTimeline=()=>{timelineHeight=chronology.enabled?Math.max(108,$('timeline-panel').offsetHeight+7):0};
 const timelinePad=()=>timelineHeight;
@@ -217,6 +217,25 @@ function referenceMarkup(ref,label='Repère documentaire',displayDate=null){
   if(!ref)return '<div class="timeline-ref"><strong>'+esc(label)+'</strong>Date non renseignée dans le corpus.</div>';
   return '<div class="timeline-ref"><strong>'+esc(label)+' : '+esc(fmtDate(displayDate||ref.date))+'</strong>'+esc(ref.basis)+(displayDate&&displayDate!==ref.date?' · source antérieure ('+esc(fmtDate(ref.date))+') ; affichage à partir du projet':'')+'<a href="'+esc(urlSafe(ref.url))+'" target="_blank" rel="noopener noreferrer">'+esc(ref.title)+' ↗</a></div>';
 }
+const historyView=window.RTETime.init({
+  graph,data,events:window.RTE_PERIODS,timeline,tax:argumentsData.taxonomy,esc,fmtDate,
+  go:(date,project)=>{
+    if(state.layout==='themes')setLayout('network');
+    chronology.enabled=true;chronology.playing=false;$('timeline-panel').hidden=false;
+    state.scope=state.bond=state.family='all';state.kinds=new Set(Object.keys(names));
+    state.relations=state.rte=state.analytic=true;state.selected=null;state.project=project||null;
+    const i=timeline.steps.findLastIndex(d=>d<=date);
+    setTimelineStep(Math.max(0,i),{initial:true,at:date});
+    measureTimeline();fitView(true);
+    $('workspace').classList.remove('filters-open','details-open');
+  }
+});
+function openPeriods(tab='compare',id=state.project){
+  pauseTimeline();
+  historyView.open(tab,id,timelineDate());
+}
+$('compare-launch').onclick=()=>openPeriods();
+$('step-summary').onclick=()=>openPeriods('phases',historyView.stepEvents(timelineDate())[0]?.project||'');
 function renderTimeline(){
   const n=timeline.steps.length, date=timelineDate(),full=chronology.index===n;
   $('timeline-panel').hidden=!chronology.enabled;
@@ -227,13 +246,17 @@ function renderTimeline(){
   $('timeline-date').textContent=full?'Corpus complet · hors chronologie':fmtDate(date);
   $('timeline-min').textContent=fmtDate(timeline.steps[0]);$('timeline-max').textContent=fmtDate(timeline.steps[n-1]);
   $('timeline-event').textContent=state.layout==='themes'&&!full?'Motifs à source datée au repère sélectionné':full?'Éléments non datés inclus':(chronology.delta||'Repère '+(chronology.index+1)+' / '+n);
-  $('timeline-prev').disabled=chronology.index===0;$('timeline-next').disabled=full;
+  const summary=historyView.summary(date);
+  $('step-summary').hidden=!summary;$('step-summary').textContent=summary;
+  measureTimeline();
+  $('timeline-prev').disabled=chronology.index===0&&date===timeline.steps[0];$('timeline-next').disabled=full;
   $('timeline-full').classList.toggle('selected',full);
   $('timeline-play').textContent=chronology.playing?'Ⅱ':'▶';
   $('timeline-play').setAttribute('aria-label',chronology.playing?'Suspendre la lecture':'Lire la chronologie');
 }
 function pauseTimeline(){chronology.playing=false;chronology.lastTick=null;renderTimeline()}
-function setTimelineStep(i,{initial=false}={}){
+function setTimelineStep(i,{initial=false,at=null}={}){
+  chronology.at=at;
   const n=timeline.steps.length;
   const previous=new Set(initial?[]:state.activeNodes.map(x=>x.id)),previousEdges=new Set(initial?[]:state.activeEdges.map(x=>x.id));
   const old=chronology.index;
@@ -323,7 +346,7 @@ function renderNode(n){
     content+='<p>Réseau de Transport d’Électricité. Les arêtes relient RTE aux dossiers du corpus, en distinguant son rôle documenté d’un simple périmètre d’analyse.</p><div class="stats">'+stat('Dossiers liés',edges.length)+stat('Rôle documenté',factual.length)+stat('Périmètre seul',analytical.length)+'</div><h3>Dossiers liés</h3>'+edges.map(e=>linkDetail(e,e.b)).join('');
   }else if(n.type==='project'){
     const ps=edges.filter(e=>names[e.kind]), re=edges.filter(e=>e.kind==='rte');
-    content+=referenceMarkup(timeline.projectRef(n.id),'Première référence au projet');
+    content+=referenceMarkup(timeline.projectRef(n.id),'Première référence au projet')+historyView.panel(n,timelineDate());
     if(state.layout==='themes')return content+'<p>'+esc(n.family)+' · '+esc(n.rteRole)+'</p><div class="detail-actions"><button class="control" data-isolate="'+esc(n.id)+'">'+(state.project===n.id?'Tous les dossiers':'Isoler ce dossier')+'</button><a class="control" href="'+esc(urlSafe(n.pages))+'" target="_blank" rel="noopener noreferrer">Cartographie source ↗</a></div><h3>Motifs et revendications</h3>'+themeLinks(n.id)+'<div class="note">Les formulations sont agrégées au dossier, sans attribution automatique à une organisation.</div>';
 
     content+='<span class="pill">'+esc(n.family)+'</span><span class="pill">'+esc(n.rteRole)+'</span><p>'+esc(n.notes||'Dossier issu du corpus des cartographies territoriales.')+'</p><div class="detail-actions"><button class="control" data-isolate="'+esc(n.id)+'">'+(state.project===n.id?'Tous les dossiers':'Isoler ce dossier')+'</button><a class="control" href="'+esc(urlSafe(n.pages))+'" target="_blank" rel="noopener noreferrer">Cartographie source ↗</a></div>'+
@@ -331,13 +354,15 @@ function renderNode(n){
       (state.relations?bondLegend(state.activeEdges.filter(e=>e.project===n.id&&e.bond)):'')+'<h3>Motifs et revendications du dossier</h3>'+themeLinks(n.id)+'<h3>Positions et mentions</h3>'+ps.map(e=>linkDetail(e,e.b)).join('');
   }else{
     const ps=edges.filter(e=>names[e.kind]), re=edges.filter(e=>e.kind==='relation');
-    const hist=n.history==='creation_doc'?'Création liée au dossier documentée':'Historicité non qualifiée';
+    content+=historyView.panel(n,timelineDate());
+    const known=window.RTE_PERIODS.some(e=>e.kind==='creation'&&e.orgs.includes(n.id)&&e.date<=(timelineDate()||data.version));
+    const hist=known?'Constitution documentée · voir repères':'Création non datée à ce repère';
     const orgDate=timeline.orgRef(n.id);content+=referenceMarkup(orgDate?.source,'Première apparition dans la chronologie',orgDate?.date);
-    content+='<span class="pill">'+esc(hist)+'</span><p>'+esc(n.history_note)+'</p><p>Première date de source : '+esc(fmtDate(n.first_source_date))+'.</p><div class="stats">'+stat('Dossiers',new Set(ps.map(e=>e.project)).size)+stat('Positions',ps.length)+stat('Relations',re.length)+'</div>'+
+    content+='<span class="pill">'+esc(hist)+'</span><p>'+esc(known?'La date de la pièce et celle de la constitution peuvent différer.':n.history==='creation_doc'?'Aucune date de création vérifiée à ce repère.':n.history_note)+'</p><p>Première date de source : '+esc(fmtDate(n.first_source_date))+'.</p><div class="stats">'+stat('Dossiers',new Set(ps.map(e=>e.project)).size)+stat('Positions',ps.length)+stat('Relations',re.length)+'</div>'+
       '<h3>Positions et mentions par dossier</h3>'+(ps.length?ps.map(e=>linkDetail(e,e.a)).join(''):'<p>Aucune visible.</p>')+
       '<h3>Relations publiques documentées</h3>'+(re.length?re.map(e=>linkDetail(e,e.a.id===n.id?e.b:e.a)).join(''):'<p>Aucune relation visible dans les filtres actuels.</p>')+
       '<div class="note">Les relations et positions décrivent des faits rapportés dans des dossiers précis ; elles ne qualifient pas une relation générale avec RTE.</div>';
-    if(n.history_sources?.length)content+='<h3>Historicité</h3>'+sourceLinks(n.history_sources);
+    if(known&&n.history_sources?.length)content+='<h3>Historicité</h3>'+sourceLinks(n.history_sources);
   }
   return content;
 }
@@ -411,6 +436,7 @@ function renderMethod(){
     '<p>Le second filtre compte des faits entre deux structures. Cosigner un texte, soutenir un requérant et agir dans une même procédure sont trois faits distincts. Aucune adhésion formelle ne découle du seul nom d’une antenne. Les liens ambigus restent sous « Statut à préciser ». En croisant les filtres, les deux parties doivent répondre au premier critère dans le même dossier. Un zéro signale une absence de preuve retenue.</p>'+
     '<h3>Lecture graphique et dates</h3><p>La position des points résulte de la simulation. Les traits montrent des faits, sans mesure d’influence. Béthune, Bordeaux et Bessé-sur-Braye sont rattachés au périmètre analytique. Le dossier OpCore apporte du contexte sectoriel et ne constitue pas un site supplémentaire.</p>'+
     '<p>Les repères correspondent aux premières sources datables de chaque fiche ou lien, selon le champ date, une URL éditoriale ou un titre explicite. Ils ne datent ni la création des structures ni chaque détail de la synthèse. Les filtres appliquent la qualification consolidée à ces repères. Les éléments sans date restent disponibles dans le corpus complet. Un lien attend la visibilité de ses deux extrémités dans le même dossier.</p>';
+  $('modal-content').innerHTML+='<h3>Comparaison et récence</h3><p>Le journal croise les dates publiées par les institutions et les porteurs avec une sélection de prises de position datées. Un arrêté, une déclaration d’utilité publique ou une annonce ne valent pas début des travaux. La date d’une pièce rapportant une intervention peut être ultérieure au fait. Les créations imprécises ne reçoivent aucune date artificielle. Les écarts mesurent des ajouts documentaires, sans déduire une causalité ou une fin de mobilisation. Le journal thématique est annoté pièce par pièce. La vue Revendications reprend les fiches consolidées, dont certaines synthétisent plusieurs sources.</p>';
   $('modal-content').innerHTML+='<h3>Revendications : méthode de qualification</h3><p>Relecture des fiches de positions et de leurs éléments probants dans les 21 dossiers. Les thèmes sont attribués à des formulations explicites, reformulées sans extrapolation, puis agrégés au dossier. Plusieurs thèmes peuvent s’appliquer à une même formulation. Les affirmations sectorielles sans ancrage spécifique, les sources sans URL et les URLs à vérifier sont exclues. Une réserve, une question ou une demande d’expertise n’est pas assimilée à un refus du projet. Les repères temporels sont les dates complètes renseignées des sources associées ; les formulations non datées figurent dans le corpus complet. Les sources sont celles du corpus initial ; elles n’ont pas été revérifiées indépendamment. Les regroupements ne prouvent aucune coordination entre organisations.</p>';
   $('modal').showModal();
 }
@@ -603,7 +629,7 @@ function animate(ts){
 /* Chronologie et navigation accessible via l’index. */
 $('timeline-toggle').onclick=()=>toggleTimeline();
 $('timeline-close').onclick=()=>toggleTimeline(false);
-$('timeline-prev').onclick=()=>{pauseTimeline();setTimelineStep(chronology.index-1)};
+$('timeline-prev').onclick=()=>{pauseTimeline();setTimelineStep(chronology.index-(chronology.at&&chronology.at>timeline.steps[chronology.index]?0:1))};
 $('timeline-next').onclick=()=>{pauseTimeline();setTimelineStep(chronology.index+1)};
 $('timeline-range').oninput=e=>{pauseTimeline();setTimelineStep(e.target.value)};
 $('timeline-play').onclick=playTimeline;
@@ -631,6 +657,8 @@ $('open-method').onclick=renderMethod;$('open-catalog').onclick=renderCatalog;$(
 $('search').addEventListener('input',search);$('search').addEventListener('focus',search);$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('search-results').querySelector('[data-node]');if(b){e.preventDefault();selectFromIndex(b.dataset.node)}}if(e.key==='Escape')$('search-results').hidden=true;});
 document.addEventListener('click',e=>{
   const node=e.target.closest('[data-node]'),edge=e.target.closest('[data-edge]'),iso=e.target.closest('[data-isolate]');
+  const period=e.target.closest('[data-period-project]');
+  if(period){openPeriods('phases',period.dataset.periodProject);return;}
   const bond=e.target.closest('[data-bond]');
   if(bond)changeLens('bond',bond.dataset.bond===state.bond?'all':bond.dataset.bond);
   if(e.target.closest('[data-review]'))reviewLinks();
@@ -645,9 +673,10 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-method]'))renderMethod();
   if(!e.target.closest('.search-wrap'))$('search-results').hidden=true;
 });
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!$('modal').open){e.preventDefault();$('search').focus()}if(e.key==='Escape'&&!$('modal').open){select(null);$('workspace').classList.remove('filters-open');if(matchMedia('(max-width:820px)').matches)$('workspace').classList.remove('details-open')}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!$('modal').open&&!$('period-dialog').open){e.preventDefault();$('search').focus()}if(e.key==='Escape'&&!$('modal').open&&!$('period-dialog').open){select(null);$('workspace').classList.remove('filters-open');if(matchMedia('(max-width:820px)').matches)$('workspace').classList.remove('details-open')}});
 $('date-label').textContent=fmtDate(data.version);
 function openRequestedView(){
+  if(window.location?.hash==='#temps')openPeriods();
   if(window.location?.hash==='#liens'){
     if(state.layout==='themes')setLayout('network');
     if(matchMedia('(max-width:820px)').matches)$('workspace').classList.add('filters-open');

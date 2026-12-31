@@ -1,6 +1,6 @@
 # RTE — Constellation des controverses territoriales
 
-[Ouvrir les filtres de liens](https://zoruohorse.github.io/constellation_risques/#liens) · [Ouvrir les revendications](https://zoruohorse.github.io/constellation_risques/#revendications)
+[Comparer deux dates](https://zoruohorse.github.io/constellation_risques/#temps) · [Ouvrir les filtres de liens](https://zoruohorse.github.io/constellation_risques/#liens) · [Ouvrir les revendications](https://zoruohorse.github.io/constellation_risques/#revendications)
 
 Application Canvas statique. La page s’ouvre localement depuis `index.html` ou sur GitHub Pages depuis la racine de la branche `main`.
 
@@ -36,6 +36,8 @@ assets/css/style.css
 assets/js/physics.js
 assets/js/chronology.js
 assets/js/app.js
+assets/js/time.js
+data/periods.js
 data/meta.json
 data/meta.js
 data/timeline.js
@@ -53,13 +55,26 @@ python3 -c 'import json; d=json.load(open("data/meta.json")); open("data/meta.js
 
 Tests de stabilité et interactions simulées : `node scripts/smoke.cjs`. Un module Canvas local est facultatif pour générer un aperçu si disponible. Les tests ne nécessitent aucune dépendance au runtime de la cartographie.
 
+## Comparer deux dates
+
+Le bouton **Comparer** et le lien direct `#temps` ouvrent quatre vues. Les dates initiales sont le 30 septembre et le 31 décembre 2026. Si la chronologie est active, B reprend le repère courant et A remonte de 92 jours dans la limite des données. La comparaison porte sur tous les dossiers ou sur un dossier choisi. Les filtres de liens restent propres à la carte. Ouvrir la carte à A ou B réinitialise ces filtres.
+
+- **Écarts A → B** compare deux instantanés cumulatifs. Le journal des nouveautés couvre les dates strictement postérieures à A, jusqu’à B incluse. Le total des liens entre organisations ne compte ni les positions ni les liens entre RTE et les projets.
+- **Jalons et controverses** recense 43 jalons dans 20 dossiers. Les périodes, décisions et annonces restent distinctes. Les pages de la CNDP, de RTE, de Légifrance et des autorités locales sont complétées par des annonces de porteurs de projet. Deux pièces administratives reprises des dépôts sont signalées comme telles. Pour Bordeaux, aucun calendrier officiel exploitable n’a été retenu. Les six documents sur la constitution des groupes apparaissent à leur date de publication, avec la précision disponible dans leur texte.
+- **Dernières expressions** utilise 75 expressions ou mobilisations datées dans 17 dossiers. Le seuil de récence est fixé à 90 jours calendaires inclus par défaut, modifiable à 30, 180 ou 365 jours. Le filtre s’applique à la date de la pièce relativement à B. Une même pièce peut citer plusieurs organisations. Un article rapporte parfois des propos plus anciens. Un dossier sans publication récente ne signale pas une absence d’activité.
+- **Revendications** compare les thèmes explicitement associés aux entrées du journal. Un dossier ne compte qu’une fois par thème. Un thème nouveau désigne une première trace datée dans le dossier. La comparaison à organisation constante exige deux pièces publiées et attribuées chacune à une seule structure du même dossier. Les effectifs A et B sont indépendants des fiches de synthèse multiréférences de la vue principale Revendications. La colonne Total est l’union des dossiers du journal et du corpus thématique complet, non datés compris.
+
+### Maintenance des dates
+
+Le fichier `data/periods.js` contient les entrées éditoriales et leurs URL. Conserver les identifiants de dossier et d’organisation de `data/meta.json`, les codes de thèmes de `data/arguments.json` et la source exacte. Le champ `date` correspond au jalon, ou à la date de la pièce pour les expressions et les créations. Le champ `end` porte une fin annoncée. Le couple `extension` et `extendedEnd` active la prolongation à la date de décision. La date de consultation d’un dépôt ne date jamais un événement. Mettre les entrées dans l’ordre chronologique et lancer `node scripts/smoke.cjs` après mise à jour.
+
 ## Chronologie documentaire
 
 Le bouton **Chronologie** (en haut du graphe) permet une lecture cumulative et animée. Lecture/pause, curseur, étapes précédente/suivante et vitesses 0,5× à 4×. Les nouveaux points sont brièvement entourés d'une impulsion lumineuse. Les modes Réseau / Orbites / Dossiers et les filtres restent disponibles. Un cran correspond à un repère daté où le réseau s'enrichit, et non à une durée constante.
 
 - Dates : première référence spécifique au projet retenue dans les cartographies sources, indépendamment de la date de mise à jour du dépôt. Pour une position ou un lien, première preuve datable parmi ses références propres (champ date renseigné, date explicite dans une URL éditoriale ou date exacte citée dans le titre).
 - Un projet n'apparaît qu'à partir de son repère. Une organisation apparaît après la première position/mention datable sur un projet visible. Une relation n'apparaît que si sa propre preuve est datée et ses deux extrémités visibles. La chronologie est cumulative : elle n'établit pas le maintien effectif d'une position dans le temps.
-- **75 repères** du 22/08/2022 au 04/12/2026. 20 dossiers sur 21, 91 fiches sur 123 et 154 liens sur 225 disposent d’une date exploitable. Le bouton **Corpus complet** réintègre les éléments sans date. La chronologie fait apparaître les fiches à leur première source datable. La qualification consolidée ne reconstitue pas chaque évolution historique.
+- **140 repères** du 14/10/2017 au 31/12/2026. 20 dossiers sur 21, 91 fiches sur 123 et 154 liens sur 225 disposent d’une date exploitable. Le bouton **Corpus complet** réintègre les éléments sans date. La chronologie fait apparaître les fiches à leur première source datable. La qualification consolidée ne reconstitue pas chaque évolution historique.
 - Les fiches donnent la référence et sa méthode de datation. Une première trace dans ce corpus n'est ni la création de l'organisation, ni la date historique de lancement du projet, ni celle du début réel de la contestation. Les sources distantes n'ont pas été relues indépendamment lors de cette extension.
 
 Les fichiers `data/timeline.json` et `data/timeline.js` contiennent les références temporelles (sans modifier les positions ni les relations de `data/meta.json`). `assets/js/chronology.js` construit les états cumulés. `scripts/build-timeline.py` reproduit le calcul à partir du fichier de consolidation brut des 21 cartographies exploitées (ce fichier source n'est pas incorporé à ce dépôt). Lancer `node scripts/smoke.cjs` pour vérifier la monotonie de la chronologie, les extrémités des arêtes, le défilement, le retour au corpus complet et les interactions préexistantes.

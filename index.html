@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>RTE — Constellation des controverses</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=liens-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=temps-1">
   <style>.view-controls{max-width:100%;flex-wrap:wrap;justify-content:center}</style>
 </head>
 <body>
@@ -46,7 +46,7 @@
       <canvas id="network" role="img" aria-label="Réseau des dossiers et organisations. Les fiches sont également accessibles via l'index."></canvas>
       <div class="plot-top">
         <div><div class="live"><span class="live-dot" id="live-dot"></span><span id="motion-status">Simulation active</span></div><div class="view-title" id="view-title">Vue nationale</div><div class="view-meta" id="visible-count"></div></div>
-        <div class="map-actions"><button id="toggle-filters" class="control mobile-filter" title="Afficher les filtres">Filtres</button><button id="clear-focus" class="control" hidden>Quitter le focus ×</button><button id="timeline-toggle" class="control timeline-toggle" aria-expanded="false" aria-controls="timeline-panel" title="Afficher la chronologie documentée">◷ Chronologie</button><button id="label-mode" class="control" title="Choisir le niveau d'étiquettes">Noms : repères</button></div>
+        <div class="map-actions"><button id="toggle-filters" class="control mobile-filter" title="Afficher les filtres">Filtres</button><button id="clear-focus" class="control" hidden>Quitter le focus ×</button><button class="control compare-launch" id="compare-launch" aria-haspopup="dialog">Comparer</button><button id="timeline-toggle" class="control timeline-toggle" aria-expanded="false" aria-controls="timeline-panel" title="Afficher la chronologie documentée">◷ Chronologie</button><button id="label-mode" class="control" title="Choisir le niveau d'étiquettes">Noms : repères</button></div>
       </div>
       <div id="tooltip" class="tooltip" hidden></div>
       <div class="zoom-controls" role="group" aria-label="Navigation dans le graphe">
@@ -54,8 +54,8 @@
       </div>
       <div class="plot-bottom">
         <section id="timeline-panel" class="timeline-panel" aria-label="Chronologie des apparitions documentées" hidden>
-          <div class="timeline-heading"><div><div class="timeline-kicker">Premières apparitions documentées</div><div id="timeline-date" class="timeline-date" aria-live="polite"></div></div><div class="timeline-actions"><button id="timeline-full" class="control" title="Afficher le corpus complet, y compris les éléments non datés">Corpus complet</button><button id="timeline-close" class="control" aria-label="Fermer la chronologie">×</button></div></div>
-          <div class="timeline-track"><button id="timeline-prev" aria-label="Repère précédent" title="Repère précédent">‹</button><button id="timeline-play" class="timeline-play" aria-label="Lire la chronologie" title="Lecture / pause">▶</button><button id="timeline-next" aria-label="Repère suivant" title="Repère suivant">›</button><input id="timeline-range" type="range" min="0" max="1" value="0" aria-label="Date du corpus"><label class="timeline-speed" title="Vitesse de lecture"><select id="timeline-speed" aria-label="Vitesse de lecture"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+          <div class="timeline-heading"><div><div class="timeline-kicker">Jalons et apparitions documentées</div><div id="timeline-date" class="timeline-date" aria-live="polite"></div></div><div class="timeline-actions"><button id="timeline-full" class="control" title="Afficher le corpus complet, y compris les éléments non datés">Corpus complet</button><button id="timeline-close" class="control" aria-label="Fermer la chronologie">×</button></div></div>
+          <button id="step-summary" class="step-summary" hidden></button><div class="timeline-track"><button id="timeline-prev" aria-label="Repère précédent" title="Repère précédent">‹</button><button id="timeline-play" class="timeline-play" aria-label="Lire la chronologie" title="Lecture / pause">▶</button><button id="timeline-next" aria-label="Repère suivant" title="Repère suivant">›</button><input id="timeline-range" type="range" min="0" max="1" value="0" aria-label="Date du corpus"><label class="timeline-speed" title="Vitesse de lecture"><select id="timeline-speed" aria-label="Vitesse de lecture"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
           <div class="timeline-foot"><span id="timeline-min"></span><span id="timeline-event"></span><span id="timeline-max"></span></div>
         </section>
         <div class="view-controls" role="group" aria-label="Disposition">
@@ -69,11 +69,25 @@
     <aside class="right-panel" id="details" aria-label="Fiche et sources" aria-live="polite"></aside>
   </main>
   <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" class="control" aria-label="Fermer">×</button></div><div id="modal-content"></div></dialog>
-  <script src="data/meta.js?v=liens-1"></script>
-  <script src="data/timeline.js?v=liens-1"></script>
-  <script src="data/arguments.js?v=liens-1"></script>
-  <script src="assets/js/physics.js?v=liens-1"></script>
-  <script src="assets/js/chronology.js?v=liens-1"></script>
-  <script src="assets/js/app.js?v=liens-1"></script>
+  <script src="data/meta.js?v=temps-1"></script>
+  <script src="data/timeline.js?v=temps-1"></script>
+  <script src="data/arguments.js?v=temps-1"></script>
+  <script src="assets/js/physics.js?v=temps-1"></script>
+  <script src="assets/js/chronology.js?v=temps-1"></script>
+  <dialog id="period-dialog" aria-labelledby="period-title">
+    <div class="modal-head"><div><div class="eyebrow">Constellation · Analyse temporelle</div><h2 id="period-title">Comparer deux dates</h2></div><button id="period-close" class="control" aria-label="Fermer la comparaison">Fermer ×</button></div>
+    <div class="time-controls">
+      <label>Dossier<select id="period-project"></select></label>
+      <label>Date A<input id="date-a" type="date"></label>
+      <label>Date B<input id="date-b" type="date"></label>
+      <label>Récent si ≤<select id="time-window"><option value="30">30 jours</option><option value="90" selected>90 jours</option><option value="180">180 jours</option><option value="365">365 jours</option></select></label>
+      <button class="control" id="period-reset">Réinitialiser</button>
+    </div>
+    <div class="time-tabs" role="group" aria-label="Analyses temporelles"><button data-pane="compare" aria-pressed="true">Écarts A → B</button><button data-pane="phases">Jalons et controverses</button><button data-pane="latest">Dernières expressions</button><button data-pane="motifs">Revendications</button></div>
+    <div id="period-output"></div>
+  </dialog>
+  <script src="data/periods.js?v=temps-1"></script>
+  <script src="assets/js/time.js?v=temps-1"></script>
+  <script src="assets/js/app.js?v=temps-1"></script>
 </body>
 </html>

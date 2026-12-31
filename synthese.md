@@ -27,3 +27,21 @@ Ces lignes se recoupent. À Fos–Jonquières, contester le passage en aérien p
 ## Limites
 
 Chaque lien décrit un fait entre deux fiches dans un dossier. Pour une action collective, les liens retenus relient des participants à une fiche de référence en évitant de créer toutes les paires possibles. Le nombre de traits ne mesure donc ni le nombre de procédures, ni la fréquence d’action, ni une hiérarchie. Une absence signifie qu’aucune preuve suffisante n’a été retenue. L’analyse reprend les preuves des cartographies sans réouverture systématique des publications originales. Aucun profil individuel ou score de menace n’est produit.
+
+## Lecture temporelle du 30 septembre au 31 décembre 2026
+
+À périmètre datable, la carte passe de 63 à 91 fiches collectives et de 28 à 36 liens entre organisations. Le nombre de dossiers visibles reste à 20. Le corpus complet inclut aussi les éléments sans date. Les ajouts mesurent une progression des traces documentaires.
+
+| Thème dans le journal daté | Dossiers au 30 septembre | Dossiers au 31 décembre |
+| --- | ---: | ---: |
+| Concertation et transparence | 4 | 10 |
+| Retombées locales | 5 | 7 |
+| Nuisances et risques perçus | 4 | 6 |
+| Consommation électrique | 3 | 5 |
+| Partage des ressources | 1 | 3 |
+
+La concertation touche à la fois les ouvrages électriques et les centres de données. Le rapprochement justifie une veille transversale. Il ne prouve ni campagne coordonnée ni opposition nationale à la politique énergétique. Ces nombres reposent sur les pièces datées sélectionnées. Certaines fiches synthétisent plusieurs sources et ne permettent pas de dater chaque argument.
+
+À Fos–Jonquières, les observations sur les milieux naturels précèdent les demandes de transparence et de prolongation de l’enquête. Le [calendrier initial de RTE](https://www.rte-france.com/actualites/creation-ligne-aerienne-400-000-volts-entre-fos-sur-mer-jonquieres-saint-vincent-enquete) et [l’arrêté de prolongation présenté par la préfecture](https://www.gard.gouv.fr/publications/enquetes-publiques/enquetes-publiques-publiees-en-2026/fos-sur-mer-et-jonquieres-saint-vincent-creation-dune-ligne-electrique-aerienne-2-circuits-400000) permettent de situer les interventions. Les acteurs varient selon les pièces.
+
+Le [collectif Ozans Dire Non](https://blogs.mediapart.fr/collectif-ozans-dire-non/blog/121226/data-center-google-dans-lindre-derriere-les-annonces-quelle-realite-industrielle) situe sa constitution fin avril 2026. Sa publication du 12 décembre relie le projet local à l’allocation de l’électricité et à la souveraineté numérique. La date du texte reste distincte de celle de la constitution.

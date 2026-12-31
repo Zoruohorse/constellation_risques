@@ -5,7 +5,10 @@ const Chronology=require('../assets/js/chronology.js'),timelineData=require('../
 const g=Force.makeGraph(data);assert.equal(g.nodes.length,145);assert.equal(g.edges.length,225);
 assert.equal(g.edges.filter(e=>e.analytic).length,3);
 assert.equal(g.edges.filter(e=>e.kind==='relation').length,68);
-const chronology=Chronology.build(data,g,timelineData);
+const model={window:{}};
+for(const name of ['data/periods.js','assets/js/time.js'])vm.runInNewContext(fs.readFileSync(path.join(base,name),'utf8'),model);
+const {RTETime,RTE_PERIODS}=model.window;
+const chronology=Chronology.build(data,g,timelineData,RTE_PERIODS,require('../data/arguments.json').records);
 const argumentsData=require('../data/arguments.json');
 assert.equal(argumentsData.taxonomy.length,12);
 assert.equal(Object.keys(argumentsData.coverage).length,21);
@@ -14,7 +17,7 @@ assert.equal(new Set(argumentsData.records.map(r=>r.id)).size,argumentsData.reco
 assert.equal(Object.values(timelineData.projects).filter(Boolean).length,20);
 assert.equal(Object.keys(timelineData.organizations).length,91);
 assert.equal(Object.values(timelineData.edges).filter(Boolean).length,154);
-assert.equal(chronology.steps[0],'2022-08-22');
+assert.equal(chronology.steps[0],'2017-10-14');
 assert(chronology.steps.length>0);
 let prior=chronology.snapshot('0000-00-00');
 for(const date of chronology.steps){
@@ -50,8 +53,9 @@ const els=new Map(),get=id=>els.get(id)||els.set(id,new Element(id)).get(id);
 const families=['all','Ingénierie','Data centers'].map(f=>{let e=new Element(f);e.dataset.family=f;return e});
 const layouts=['network','orbit','clusters','themes'].map(f=>{let e=new Element(f);e.dataset.layout=f;return e});
 let frame;
-const doc={getElementById:get,querySelectorAll:s=>s==='[data-family]'?families:layouts,activeElement:new Element('body'),events:{},addEventListener(k,f){this.events[k]=f}};
-const context={window:{RTE_META:data,RTEForce:Force,RTEChronology:Chronology,RTE_TIMELINE:timelineData,RTE_ARGUMENTS:argumentsData},document:doc,console,URL,matchMedia:()=>({matches:false}),devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame:f=>{frame=f}};
+const doc={getElementById:get,querySelectorAll:s=>s==='[data-family]'?families:s==='[data-layout]'?layouts:[],activeElement:new Element('body'),events:{},addEventListener(k,f){this.events[k]=f}};
+model.document=doc;model.window.RTE_ARGUMENTS=argumentsData;
+const context={window:{RTETime,RTE_PERIODS,RTE_META:data,RTEForce:Force,RTEChronology:Chronology,RTE_TIMELINE:timelineData,RTE_ARGUMENTS:argumentsData},document:doc,console,URL,matchMedia:()=>({matches:false}),devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame:f=>{frame=f}};
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(base,'assets/js/app.js'),'utf8'),context);
 assert.equal(get('visible-count').textContent,'21 dossiers · 123 organisations · 225 liens');
 assert(get('details').innerHTML.includes('Convergences documentées'));
@@ -72,13 +76,13 @@ layouts[0].onclick();
 console.log('Smoke tests OK (simulation et DOM simulé ; rendu Canvas si module disponible).');
 
 get('timeline-toggle').onclick();
-assert.equal(get('timeline-date').textContent,'22.08.2022');
+assert.equal(get('timeline-date').textContent,'14.10.2017');
 assert(get('visible-count').textContent.startsWith('1 dossiers'));
 assert.equal(get('timeline-panel').hidden,false);
-get('timeline-next').onclick();assert.notEqual(get('timeline-date').textContent,'22.08.2022');
-get('timeline-prev').onclick();assert.equal(get('timeline-date').textContent,'22.08.2022');
+get('timeline-next').onclick();assert.notEqual(get('timeline-date').textContent,'14.10.2017');
+get('timeline-prev').onclick();assert.equal(get('timeline-date').textContent,'14.10.2017');
 get('timeline-play').onclick();frame(4000);frame(5300);
-assert.notEqual(get('timeline-date').textContent,'22.08.2022');
+assert.notEqual(get('timeline-date').textContent,'14.10.2017');
 get('timeline-play').onclick();
 get('timeline-range').oninput({target:{value:String(chronology.steps.length-1)}});
 assert(get('visible-count').textContent.startsWith('20 dossiers · 91 organisations'));
@@ -169,3 +173,49 @@ lens('bond','recours');assert(review().includes('GNSA'));
 get('timeline-close').onclick();get('reset-filters').onclick();
 assert.equal(get('visible-count').textContent,'21 dossiers · 123 organisations · 225 liens');
 console.log('Filtres, croisements, preuves, chronologie et double lien vérifiés.');
+const period=get('period-dialog'),display=get('period-output');
+const choose=dataset=>period.events.click({target:{closest:()=>({dataset})}});
+get('compare-launch').onclick();
+assert(period.open&&display.innerHTML.includes('Activité entre A et B'));
+assert.equal(get('date-a').value,'2026-09-30');
+const setDate=(key,value)=>{get(key).value=value;get(key).onchange()};
+setDate('date-a','2027-01-01');assert(display.innerHTML.includes('Choisir A'));
+setDate('date-a','2026-11-01');
+choose({pane:'phases'});choose({dossier:'cartographies_Fos',switch:'phases'});
+setDate('date-b','2026-12-01');assert(!display.innerHTML.includes('23.12.2026'));assert(display.innerHTML.includes('11.12.2026'));
+setDate('date-b','2026-12-31');assert(display.innerHTML.includes('23.12.2026'));
+choose({pane:'latest'});assert(display.innerHTML.includes('04.12.2026'));
+choose({activity:'old'});assert(!display.innerHTML.includes('04.12.2026'));
+setDate('period-project','cartographies_Bordeaux');assert(display.innerHTML.includes('Aucune position'));
+get('period-reset').onclick();choose({pane:'motifs'});assert(display.innerHTML.includes('Évolution par dossier'));
+choose({topic:'concertation'});assert(display.innerHTML.includes('premières expressions par dossier'));
+choose({pane:'compare'});choose({map:'a'});assert.equal(get('timeline-date').textContent,'30.09.2026');assert(!period.open);
+assert.equal(RTETime.recent('2026-12-31','2026-10-02',90),true);
+assert.equal(RTETime.recent('2026-12-31','2026-10-01',90),false);
+assert.equal(RTETime.recent('2026-12-30','2026-12-31',90),false);
+for(const ev of RTE_PERIODS){
+ assert(g.byId.get(ev.project)?.type==='project'&&ev.url.startsWith('http')&&ev.date<=data.version);
+ assert(chronology.steps.includes(ev.date));
+ assert(!ev.end||ev.end>=ev.date);
+ for(const id of ev.orgs||[])assert(data.positions.some(p=>p.target===id&&p.project===ev.project));
+ for(const th of ev.themes||[])assert(argumentsData.taxonomy.some(t=>t.id===th));
+}
+const testMap=RTETime.themeMap([{project:'a',themes:['eau']},{project:'a',themes:['eau']},{project:'b',themes:['eau']}]);
+assert.equal(testMap.get('eau').size,2);
+console.log('Comparaison, dates libres, absence de données, déduplication et prorogation validées.');
+const projectDates=RTE_PERIODS.filter(e=>!['creation','report','direct'].includes(e.kind));
+assert.equal(projectDates.length,43);
+assert.equal(new Set(projectDates.map(e=>e.project)).size,20);
+assert.equal(chronology.steps.length,140);
+assert.equal(RTETime.themeMap(RTE_PERIODS.filter(e=>e.date<='2026-09-30')).get('concertation').size,4);
+assert.equal(RTETime.themeMap(RTE_PERIODS).get('concertation').size,10);
+get('timeline-close').onclick();
+get('compare-launch').onclick();
+for(const p of data.projects) {
+ setDate('period-project',p.id);
+ for(const pane of ['compare','phases','latest','motifs']){
+   choose({pane});
+   assert(display.innerHTML.length>25&&!display.innerHTML.includes('undefined'),'Rendu '+pane+' '+p.id);
+ }
+}
+console.log('Quatre vues contrôlées sur chacun des 21 dossiers.');
