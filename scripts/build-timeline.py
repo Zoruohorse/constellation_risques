@@ -12,6 +12,8 @@ raw={(n,f):v for n,f,v in json.loads(Path(sys.argv[1]).read_text())}
 # Earliest retained source specifically identifying the project; contextual sectoral
 # publications and unrelated predecessor projects deliberately excluded.
 project_ref={
+'cagny':'source_cagny_11',
+'cartographies_Loire_sur_Rhone':'source_0006',
 'cartographies_chateauroux':'source_qual_lemonde_may',
 'cartographies_montereau':'source_0014',
 'cartographies_B-thune':'s15',

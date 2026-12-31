@@ -2,18 +2,18 @@ const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('ass
 const base=path.resolve(__dirname,'..');
 const Force=require('../assets/js/physics.js'),data=require('../data/meta.json');
 const Chronology=require('../assets/js/chronology.js'),timelineData=require('../data/timeline.json');
-const g=Force.makeGraph(data);assert.equal(g.nodes.length,132);assert.equal(g.edges.length,188);
-assert.equal(g.edges.filter(e=>e.analytic).length,2);
-assert.equal(g.edges.filter(e=>e.kind==='relation').length,44);
+const g=Force.makeGraph(data);assert.equal(g.nodes.length,145);assert.equal(g.edges.length,225);
+assert.equal(g.edges.filter(e=>e.analytic).length,3);
+assert.equal(g.edges.filter(e=>e.kind==='relation').length,68);
 const chronology=Chronology.build(data,g,timelineData);
 const argumentsData=require('../data/arguments.json');
 assert.equal(argumentsData.taxonomy.length,12);
-assert.equal(Object.keys(argumentsData.coverage).length,19);
+assert.equal(Object.keys(argumentsData.coverage).length,21);
 assert(argumentsData.records.every(r=>g.byId.has(r.project)&&r.sources.length&&r.themes.every(t=>argumentsData.taxonomy.some(x=>x.id===t))));
 assert.equal(new Set(argumentsData.records.map(r=>r.id)).size,argumentsData.records.length);
-assert.equal(Object.values(timelineData.projects).filter(Boolean).length,18);
-assert.equal(Object.keys(timelineData.organizations).length,86);
-assert.equal(Object.values(timelineData.edges).filter(Boolean).length,139);
+assert.equal(Object.values(timelineData.projects).filter(Boolean).length,20);
+assert.equal(Object.keys(timelineData.organizations).length,91);
+assert.equal(Object.values(timelineData.edges).filter(Boolean).length,154);
 assert.equal(chronology.steps[0],'2022-08-22');
 assert(chronology.steps.length>0);
 let prior=chronology.snapshot('0000-00-00');
@@ -27,10 +27,10 @@ for(const date of chronology.steps){
   }
   prior=next;
 }
-assert.equal(prior.nodes.size,105); // 1 + 18 + 86
+assert.equal(prior.nodes.size,112); // 1 + 20 + 91
 assert(!prior.nodes.has('cartographies_Bordeaux'));
-assert.equal(chronology.snapshot(null).nodes.size,132);
-assert.equal(chronology.snapshot(null).edges.size,188);
+assert.equal(chronology.snapshot(null).nodes.size,145);
+assert.equal(chronology.snapshot(null).edges.size,225);
 console.log('Chronology:',chronology.steps.length,'steps, final dated:',prior.nodes.size,'nodes,',prior.edges.size,'links');
 const simulation=new Force.Simulation(g);
 for(const mode of ['network','orbit','clusters']){
@@ -53,16 +53,16 @@ let frame;
 const doc={getElementById:get,querySelectorAll:s=>s==='[data-family]'?families:layouts,activeElement:new Element('body'),events:{},addEventListener(k,f){this.events[k]=f}};
 const context={window:{RTE_META:data,RTEForce:Force,RTEChronology:Chronology,RTE_TIMELINE:timelineData,RTE_ARGUMENTS:argumentsData},document:doc,console,URL,matchMedia:()=>({matches:false}),devicePixelRatio:1,ResizeObserver:class{observe(){}},requestAnimationFrame:f=>{frame=f}};
 vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(base,'assets/js/app.js'),'utf8'),context);
-assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
+assert.equal(get('visible-count').textContent,'21 dossiers · 123 organisations · 225 liens');
 assert(get('details').innerHTML.includes('Convergences documentées'));
 frame(1000);
 if(actualCanvas&&process.env.RTE_PREVIEW){fs.writeFileSync(process.env.RTE_PREVIEW,actualCanvas.toBuffer('image/png'));}
 families[1].onclick();assert(get('visible-count').textContent.startsWith('6 dossiers'));
-families[2].onclick();assert(get('visible-count').textContent.startsWith('13 dossiers'));
+families[2].onclick();assert(get('visible-count').textContent.startsWith('15 dossiers'));
 families[0].onclick();get('project-list').events.click({target:{closest:()=>({dataset:{project:'cartographies_Fos'}})}});assert(get('visible-count').textContent.startsWith('1 dossiers · 32 organisations'),get('visible-count').textContent);
-get('reset-filters').onclick();assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
-get('show-relations').onchange({target:{checked:false}});assert(get('visible-count').textContent.endsWith('144 liens'));
-get('show-analytic').onchange({target:{checked:false}});assert(get('visible-count').textContent.endsWith('142 liens'));
+get('reset-filters').onclick();assert.equal(get('visible-count').textContent,'21 dossiers · 123 organisations · 225 liens');
+get('show-relations').onchange({target:{checked:false}});assert(get('visible-count').textContent.endsWith('157 liens'));
+get('show-analytic').onchange({target:{checked:false}});assert(get('visible-count').textContent.endsWith('154 liens'));
 get('reset-filters').onclick();get('search').value='Soulèvements';get('search').events.input();assert(get('search-results').innerHTML.includes('Soulèvements'));
 doc.events.click({target:{closest:s=>s==='[data-node]'?{dataset:{node:'RTE'}}:null}});assert(get('details').innerHTML.includes('Réseau de Transport'));
 get('clear-focus').onclick();get('open-method').onclick();assert(get('modal-content').innerHTML.includes('Landes de Gascogne'));
@@ -81,15 +81,15 @@ get('timeline-play').onclick();frame(4000);frame(5300);
 assert.notEqual(get('timeline-date').textContent,'22.08.2022');
 get('timeline-play').onclick();
 get('timeline-range').oninput({target:{value:String(chronology.steps.length-1)}});
-assert(get('visible-count').textContent.startsWith('18 dossiers · 86 organisations'));
-get('timeline-full').onclick();assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
+assert(get('visible-count').textContent.startsWith('20 dossiers · 91 organisations'));
+get('timeline-full').onclick();assert.equal(get('visible-count').textContent,'21 dossiers · 123 organisations · 225 liens');
 assert(get('timeline-date').textContent.includes('hors chronologie'));
 get('timeline-close').onclick();assert.equal(get('timeline-panel').hidden,true);
-assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
+assert.equal(get('visible-count').textContent,'21 dossiers · 123 organisations · 225 liens');
 console.log('Chronology UI tests passed.');
 
 layouts[3].onclick();
-assert.equal(get('visible-count').textContent,'19 dossiers · 12 thèmes · 67 liens thématiques');
+assert.equal(get('visible-count').textContent,'21 dossiers · 12 thèmes · 73 liens thématiques');
 assert.equal(get('position-section').hidden,true);
 assert.equal(get('theme-section').hidden,false);
 assert(get('details').innerHTML.includes('Pourquoi'));
@@ -106,14 +106,14 @@ get('theme-filters').events.click({target:{closest:()=>({dataset:{themeFilter:'e
 assert(get('visible-count').textContent.includes('1 thèmes'));
 assert(get('details').innerHTML.includes('Consommation d’eau'));
 get('reset-filters').onclick();
-assert.equal(get('visible-count').textContent,'19 dossiers · 12 thèmes · 67 liens thématiques');
+assert.equal(get('visible-count').textContent,'21 dossiers · 12 thèmes · 73 liens thématiques');
 get('timeline-toggle').onclick();
 assert(get('visible-count').textContent.startsWith('1 dossiers'));
 assert(!get('details').innerHTML.includes('101'));
 get('timeline-full').onclick();
-assert.equal(get('visible-count').textContent,'19 dossiers · 12 thèmes · 67 liens thématiques');
+assert.equal(get('visible-count').textContent,'21 dossiers · 12 thèmes · 73 liens thématiques');
 get('timeline-close').onclick();
-layouts[0].onclick();assert.equal(get('visible-count').textContent,'19 dossiers · 112 organisations · 188 liens');
+layouts[0].onclick();assert.equal(get('visible-count').textContent,'21 dossiers · 123 organisations · 225 liens');
 assert.equal(get('theme-section').hidden,true);
 console.log('Thematic UI tests passed.');
 
@@ -121,7 +121,51 @@ const deepLinkContext={...context,window:{...context.window,location:{hash:'#rev
 vm.createContext(deepLinkContext);
 vm.runInContext(fs.readFileSync(path.join(base,'assets/js/app.js'),'utf8'),deepLinkContext);
 assert(layouts[3].classList.contains('selected'));
-assert.equal(get('visible-count').textContent,'19 dossiers · 12 thèmes · 67 liens thématiques');
+assert.equal(get('visible-count').textContent,'21 dossiers · 12 thèmes · 73 liens thématiques');
 get('theme-matrix').onclick();
-assert.equal((get('modal-content').innerHTML.match(/data-theme-edge=/g)||[]).length,67);
-console.log('Direct link and 67 matrix cells verified.');
+assert.equal((get('modal-content').innerHTML.match(/data-theme-edge=/g)||[]).length,73);
+console.log('Direct link and 73 matrix cells verified.');
+
+// Les faits entre deux organisations doivent rester attachés au même dossier.
+const proof=e=>e.sources.length&&e.sources.every(s=>/^https?:\/\//.test(s.url)&&s.status!=='url_to_verify')&&e.trace.length;
+assert(data.positions.every(e=>proof(e)&&e.scopes.length));
+assert(data.relations.every(e=>proof(e)&&e.bond&&[e.source,e.target].every(id=>data.positions.some(p=>p.project===e.project&&p.target===id))));
+const testLinks={...context,window:{...context.window,location:{hash:'#liens'}}};
+vm.createContext(testLinks);
+vm.runInContext(fs.readFileSync(path.join(base,'assets/js/app.js'),'utf8'),testLinks);
+const lens=(key,value)=>get(key+'-filter').onchange({target:{value}});
+const review=()=>{get('review-links').onclick();const content=get('modal-content').innerHTML;get('close-modal').onclick();return content};
+assert(!get('link-filters').hidden);
+for(const [scope,count] of Object.entries({infrastructure:46,industrial:40,technical:32,national:0,moratoire:2,unconfirmed:5,reserve:18,context:25})){
+  lens('scope',scope);
+  assert(get('scope-filter').innerHTML.includes('value="'+scope+'">'+count+' · '));
+  assert.equal(get('empty-state').hidden,!!count);
+}
+lens('scope','all');
+for(const bond of new Set(data.relations.map(e=>e.bond))){
+  lens('bond',bond);
+  const items=review();
+  assert(items.includes('Entre organisations · '+data.relations.filter(e=>e.bond===bond).length+'<'),bond);
+}
+lens('bond','affiliation');assert(get('empty-state').textContent.includes('adhésion')||get('empty-state').textContent.includes('affiliation'));
+lens('bond','recours');lens('scope','infrastructure');
+assert(review().includes('Entre organisations · 12<'));
+lens('scope','industrial');assert(review().includes('Entre organisations · 2<'));
+lens('scope','technical');assert.equal(get('empty-state').hidden,false);
+lens('scope','all');lens('bond','structure');
+assert(review().includes('MNLE'));
+get('review-links').onclick();
+const edgeId=get('modal-content').innerHTML.match(/data-edge="([^"]+)"/)[1];
+doc.events.click({target:{closest:s=>s==='[data-edge]'?{dataset:{edge:edgeId}}:null}});
+assert(!get('modal').open&&get('details').innerHTML.includes('relation_0095'));
+get('show-relations').onchange({target:{checked:false}});
+assert.equal(get('bond-filter').value,'all');
+lens('bond','appui');assert(get('show-relations').checked);
+assert(review().includes('GNSA'));
+get('timeline-toggle').onclick();
+get('timeline-range').oninput({target:{value:String(chronology.steps.length-1)}});
+assert(!review().includes('GNSA'));
+lens('bond','recours');assert(review().includes('GNSA'));
+get('timeline-close').onclick();get('reset-filters').onclick();
+assert.equal(get('visible-count').textContent,'21 dossiers · 123 organisations · 225 liens');
+console.log('Filtres, croisements, preuves, chronologie et double lien vérifiés.');

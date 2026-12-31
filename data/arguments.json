@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-30",
+  "version": "2026-12-31",
   "taxonomy": [
     {
       "id": "electricite",
@@ -3015,10 +3015,79 @@
           "status": "qualified"
         }
       ]
+    },
+    {
+      "id": "cagny:claim_actor_cagny_collectif",
+      "project": "cagny",
+      "claimId": "claim_actor_cagny_collectif",
+      "themes": [
+        "nuisances",
+        "retombees",
+        "concertation"
+      ],
+      "kind": "Question / réserve",
+      "summary": "Le collectif évoque les nuisances, la valeur immobilière et l’information disponible.",
+      "date": "2026-11-20",
+      "sources": [
+        {
+          "url": "https://france3-regions.franceinfo.fr/normandie/calvados/caen/pourquoi-ce-data-center-et-ses-200-emplois-a-la-cle-ne-sont-pas-vraiment-les-bienvenus-pres-de-caen-3452634.html",
+          "title": "Pourquoi ce data center et ses 200 emplois à la clé ne sont pas vraiment les bienvenus près de Caen",
+          "publisher": "France 3 Normandie",
+          "date": "2026-11-20",
+          "status": "qualified"
+        },
+        {
+          "url": "https://france3-regions.franceinfo.fr/normandie/calvados/caen/projet-de-data-center-une-trentaine-de-tags-hostiles-decouverts-dans-une-commune-de-normandie-3464312.html",
+          "title": "Projet de Data center : une trentaine de tags hostiles découverts dans une commune de Normandie",
+          "publisher": "France 3 Normandie",
+          "date": null,
+          "status": "qualified"
+        },
+        {
+          "url": "https://www.ici.fr/emissions/ici-matin-info-ici-normandie-calvados-orne/il-y-a-plein-de-zones-d-ombres-apres-une-reunion-publique-des-habitants-toujours-inquiets-du-data-center-de-cagny-2134138",
+          "title": "\"Il y a plein de zones d'ombres\" : après une réunion publique, des habitants toujours inquiets du data center de Cagny",
+          "publisher": "ICI Normandie",
+          "date": null,
+          "status": "qualified"
+        }
+      ]
+    },
+    {
+      "id": "cartographies_Loire_sur_Rhone:claim_0006",
+      "project": "cartographies_Loire_sur_Rhone",
+      "claimId": "claim_0006",
+      "themes": [
+        "foncier",
+        "retombees",
+        "alternatives"
+      ],
+      "kind": "Question / réserve",
+      "summary": "Contestation de l’implantation sur ce foncier industrialo-portuaire au regard des emplois et de la vocation multimodale du site.",
+      "date": "2026-01-26",
+      "sources": [
+        {
+          "url": "https://www.ledauphine.com/economie/2026/01/26/le-projet-d-un-super-data-center-sur-un-site-edf-suscite-le-debat",
+          "title": "Le projet d’un « super » data center sur un site EDF suscite le débat",
+          "publisher": "Le Dauphiné Libéré",
+          "date": "2026-01-26",
+          "status": "web_consulted"
+        },
+        {
+          "url": "https://www.ledauphine.com/economie/2026/07/01/reconversion-de-ses-anciens-sites-industriels-edf-a-choisi-la-societe-qui-developpera-son-futur-data-center-de-350-mw",
+          "title": "EDF a choisi la société qui développera son futur data center de 350 MW",
+          "publisher": "Le Dauphiné Libéré",
+          "date": "2026-07-01",
+          "status": "web_consulted"
+        }
+      ]
     }
   ],
   "coverage": {
     "Cartographies_Amiens": {
+      "status": "qualifié",
+      "note": ""
+    },
+    "cagny": {
       "status": "qualifié",
       "note": ""
     },
@@ -3043,6 +3112,10 @@
       "note": ""
     },
     "cartographies_Gascogne": {
+      "status": "qualifié",
+      "note": ""
+    },
+    "cartographies_Loire_sur_Rhone": {
       "status": "qualifié",
       "note": ""
     },

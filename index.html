@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>RTE — Constellation des controverses</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=revendications-2">
+  <link rel="stylesheet" href="assets/css/style.css?v=liens-1">
   <style>.view-controls{max-width:100%;flex-wrap:wrap;justify-content:center}</style>
 </head>
 <body>
@@ -18,6 +18,14 @@
     <aside class="left-panel" id="left-panel" aria-label="Filtres">
       <div class="section-header"><h2>Dossiers</h2><button class="text-btn" id="reset-filters">Réinitialiser</button></div>
       <div class="family-switch" role="group" aria-label="Famille de projets"><button data-family="all" class="selected">Tous</button><button data-family="Ingénierie">Réseau</button><button data-family="Data centers">Data centers</button></div>
+      <section id="link-filters" aria-label="Qualification des liens">
+        <label for="scope-filter">Objet de la contestation</label>
+        <select id="scope-filter" aria-describedby="qualification-hint"></select>
+        <label for="bond-filter">Lien entre organisations</label>
+        <select id="bond-filter" aria-describedby="qualification-hint"></select>
+        <div id="qualification-hint" aria-live="polite"></div>
+        <button id="review-links" class="control">Consulter les liens ↗</button>
+      </section>
       <div class="project-list" id="project-list"></div>
       <section class="filter-section" id="position-section">
         <h2>Positions documentées</h2>
@@ -61,11 +69,11 @@
     <aside class="right-panel" id="details" aria-label="Fiche et sources" aria-live="polite"></aside>
   </main>
   <dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" class="control" aria-label="Fermer">×</button></div><div id="modal-content"></div></dialog>
-  <script src="data/meta.js?v=revendications-2"></script>
-  <script src="data/timeline.js?v=revendications-2"></script>
-  <script src="data/arguments.js?v=revendications-2"></script>
-  <script src="assets/js/physics.js?v=revendications-2"></script>
-  <script src="assets/js/chronology.js?v=revendications-2"></script>
-  <script src="assets/js/app.js?v=revendications-2"></script>
+  <script src="data/meta.js?v=liens-1"></script>
+  <script src="data/timeline.js?v=liens-1"></script>
+  <script src="data/arguments.js?v=liens-1"></script>
+  <script src="assets/js/physics.js?v=liens-1"></script>
+  <script src="assets/js/chronology.js?v=liens-1"></script>
+  <script src="assets/js/app.js?v=liens-1"></script>
 </body>
 </html>
